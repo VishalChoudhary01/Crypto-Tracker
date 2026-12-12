@@ -22,7 +22,9 @@
     "react-router": "^7.4.0",
     "recharts": "^2.15.1",
     "tailwindcss": "^4.0.15",
-    "use-debounce": "^10.0.4"
+    "use-debounce": "^10.0.4",
+    "@animateicons/react": "^0.13.1",
+    "lucide-react": "^1.89.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
