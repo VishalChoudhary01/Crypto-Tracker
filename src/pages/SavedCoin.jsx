@@ -234,6 +234,12 @@ const SavedCoins = () => {
       return {
         ...savedCoin,
         ...(marketCoin ?? {}),
+        // Never label a saved snapshot with a currency it was not fetched in.
+        current_price: marketCoin?.current_price ?? null,
+        total_volume: marketCoin?.total_volume ?? null,
+        market_cap: marketCoin?.market_cap ?? null,
+        price_change_percentage_24h: marketCoin?.price_change_percentage_24h ?? null,
+        market_cap_rank: marketCoin?.market_cap_rank ?? savedCoin.market_cap_rank,
         currency,
       };
     }),
