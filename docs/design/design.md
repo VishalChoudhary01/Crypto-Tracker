@@ -1486,3 +1486,13 @@ A verification pass identified two data-query wiring issues and corrected them:
 - API retry/cache environment values now have safe numeric fallbacks when the Vite variables are unset or invalid.
 
 This correction preserves the existing Redux filter state, CoinGecko integration, sorting options, currency choices, saved-coin behavior, and visual design.
+
+
+## Saved Coins page implementation — December 2026
+
+- Replaced the legacy dark-only watchlist layout with a theme-aware table for desktop and compact asset cards for mobile.
+- Kept saved-coin identity and localStorage/Redux watchlist state as the source of saved membership. Removal still dispatches the existing `toggleSavedCoin` action so bookmarks stay synchronized across Top Coins, Trending and Saved Coins.
+- Saved market quotes are refreshed through the existing `getAllCoins` endpoint using saved asset IDs and the currently selected global currency. This prevents price, volume and market-cap values from remaining in the currency that happened to be selected when the asset was originally saved.
+- The page preserves saved order while merging in current market quotes. If live quote fetching is pending or fails, asset identity and remove actions remain available; no old-currency numeric snapshot is relabelled as the currently selected currency.
+- Added a watchlist count, selected-currency context, shared animated refresh control, accessible remove actions, loading/error notices, and useful empty-state navigation to Top Coins and Trending.
+- Desktop table and mobile cards use the same typography, semantic status colors, border tokens, restrained radii and spacing conventions as the other redesigned pages.

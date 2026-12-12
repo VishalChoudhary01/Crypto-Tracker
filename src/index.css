@@ -450,3 +450,157 @@ button,input,select,textarea { font:inherit; } button { cursor:pointer; } button
     animation: none !important;
   }
 }
+
+
+/* Saved Coins — shared financial table and responsive watchlist cards. */
+.saved-page {
+  color: var(--text-primary);
+}
+.saved-table-shell,
+.saved-mobile-card,
+.saved-empty-state {
+  border-color: var(--border-subtle);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface-raised) 90%, transparent),
+    color-mix(in srgb, var(--surface) 94%, transparent)
+  );
+}
+.saved-table {
+  background: transparent;
+}
+.saved-table thead {
+  background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
+}
+.saved-table th {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 550;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.saved-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.saved-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.saved-table-row {
+  transition: background-color 140ms ease;
+}
+.saved-table-row:hover {
+  background: var(--surface-hover);
+}
+.saved-rank-cell {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.saved-asset-image {
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-raised);
+}
+.saved-remove-button {
+  border: 1px solid transparent;
+  color: var(--text-muted);
+}
+.saved-remove-button:hover {
+  border-color: color-mix(in srgb, var(--negative) 28%, transparent);
+  background: color-mix(in srgb, var(--negative) 10%, transparent);
+  color: var(--negative);
+}
+.saved-remove-button:focus-visible {
+  outline: none;
+  border-color: var(--negative);
+}
+.saved-count-pill,
+.saved-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  border: 1px solid var(--control-border);
+  border-radius: 5px;
+  background: var(--control-bg);
+  padding: 0 7px;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.saved-rank-pill {
+  min-height: 18px;
+  padding-inline: 5px;
+  font-size: 9px;
+}
+.saved-currency-context {
+  border-color: var(--control-border);
+  background: var(--control-bg);
+}
+.saved-refresh {
+  min-height: 44px;
+}
+.saved-empty-state {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface-raised) 88%, transparent),
+    color-mix(in srgb, var(--surface) 94%, transparent)
+  );
+}
+.saved-empty-icon {
+  border: 1px solid var(--control-active-border);
+  background: var(--control-active-bg);
+  color: var(--accent);
+}
+.saved-empty-link {
+  border: 1px solid var(--control-active-border);
+  background: var(--control-active-bg);
+  color: var(--text-primary);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+.saved-empty-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.saved-empty-secondary {
+  border: 1px solid var(--control-border);
+  background: var(--control-bg);
+  color: var(--text-secondary);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.saved-empty-secondary:hover {
+  border-color: var(--control-border-hover);
+  background: var(--control-bg-hover);
+  color: var(--text-primary);
+}
+.saved-data-notice,
+.saved-loading-notice {
+  border-color: var(--border-subtle);
+  background: var(--surface);
+}
+.saved-loading-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  animation: saved-loading-pulse 1.4s ease-in-out infinite;
+}
+@keyframes saved-loading-pulse {
+  0%, 100% { opacity: .65; }
+  50% { opacity: 1; }
+}
+@media (max-width: 767px) {
+  .saved-mobile-card {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .saved-loading-dot {
+    animation: none;
+  }
+}
