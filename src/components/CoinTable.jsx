@@ -114,11 +114,11 @@ const CoinTable = () => {
         </motion.div>
 
         <section className="page-control-surface market-toolbar mb-5" aria-label="Market filters">
-          <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(250px,1.6fr)_minmax(170px,1fr)_minmax(140px,.8fr)_minmax(210px,1.2fr)] xl:items-end">
-            <div className="order-1 min-w-0"><SearchBar onCoinSelect={openCoin} /></div>
-            <div className="order-2 min-w-0"><CustomSelect label="Currency" value={currency} options={currencyOptions} onChange={(value) => { dispatch(setCurrency(value)); dispatch(setPage(1)); }} /></div>
-            <div className="order-3 min-w-0"><CustomSelect label="Rows per page" value={String(perPage)} options={pageOptions} onChange={(value) => { dispatch(setPerPage(Number(value))); dispatch(setPage(1)); }} /></div>
-            <div className="order-4 min-w-0 sm:col-span-2 xl:col-span-1"><CustomSelect label="Sort market by" value={sortBy} options={sortOptions} onChange={(value) => { dispatch(setSortBy(value)); dispatch(setPage(1)); }} /></div>
+          <div className="market-filter-grid grid min-w-0 grid-cols-2 gap-x-2.5 gap-y-3 sm:grid-cols-2 xl:grid-cols-[minmax(250px,1.6fr)_minmax(170px,1fr)_minmax(140px,.8fr)_minmax(210px,1.2fr)] xl:items-end">
+            <div className="market-search-control col-span-2 min-w-0 xl:col-span-1"><SearchBar onCoinSelect={openCoin} /></div>
+            <div className="market-filter-control order-2 min-w-0"><CustomSelect label="Currency" value={currency} options={currencyOptions} onChange={(value) => { dispatch(setCurrency(value)); dispatch(setPage(1)); }} /></div>
+            <div className="market-filter-control order-3 min-w-0"><CustomSelect label="Rows per page" value={String(perPage)} options={pageOptions} onChange={(value) => { dispatch(setPerPage(Number(value))); dispatch(setPage(1)); }} /></div>
+            <div className="market-sort-control order-4 col-span-2 min-w-0 xl:col-span-1"><CustomSelect label="Sort market by" value={sortBy} options={sortOptions} onChange={(value) => { dispatch(setSortBy(value)); dispatch(setPage(1)); }} /></div>
           </div>
         </section>
 

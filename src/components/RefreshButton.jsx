@@ -7,6 +7,7 @@ export default function RefreshButton({
   isLoading = false,
   className = "",
   label = "Refresh",
+  iconOnly = false,
 }) {
   const { ref, triggerProps } = useIconHover({ trigger: "hover" });
   const wasLoading = useRef(isLoading);
@@ -32,12 +33,14 @@ export default function RefreshButton({
       onMouseLeave={triggerProps.onMouseLeave}
       disabled={isLoading}
       aria-busy={isLoading}
+      aria-label={iconOnly ? (isLoading ? "Refreshing market data" : label) : undefined}
+      title={iconOnly ? label : undefined}
       className={`refresh-control inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md border px-3.5 text-[12px] font-medium transition-colors disabled:cursor-wait disabled:opacity-60 ${className}`}
     >
       <span className={`refresh-control-icon inline-flex ${isLoading ? "is-loading" : ""}`}>
         <RefreshCwIcon ref={ref} size={15} />
       </span>
-      <span>{isLoading ? "Refreshing" : label}</span>
+      {!iconOnly && <span>{isLoading ? "Refreshing" : label}</span>}
     </button>
   );
 }

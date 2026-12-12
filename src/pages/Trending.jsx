@@ -159,8 +159,8 @@ const TrendingCoins = () => {
           </h1>
         </div>
 
-        <div className="page-control-surface trending-toolbar flex w-full min-w-0 flex-col items-start gap-3 sm:w-auto sm:flex-row sm:items-end">
-          <div className="min-w-0 sm:w-[190px]">
+        <div className="page-control-surface trending-toolbar grid w-full min-w-0 grid-cols-[minmax(0,1fr)_44px] items-end gap-2.5 sm:w-auto">
+          <div className="trending-currency-control min-w-0">
             <CustomSelect
               label="Display currency"
               value={currency}
@@ -168,7 +168,7 @@ const TrendingCoins = () => {
               onChange={(value) => dispatch(setCurrency(value))}
             />
           </div>
-          <RefreshButton onClick={refetch} isLoading={isFetching} className="trending-refresh self-start sm:self-auto" />
+          <RefreshButton onClick={refetch} isLoading={isFetching} iconOnly className="trending-refresh" />
         </div>
       </motion.header>
 

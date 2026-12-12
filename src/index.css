@@ -2318,3 +2318,110 @@ html.lenis.lenis-smooth {
     backdrop-filter: none;
   }
 }
+
+
+/* Compact responsive filter layouts: controls share rows instead of stacking by default. */
+.page-control-surface.market-toolbar {
+  padding: 12px;
+}
+
+.market-filter-grid {
+  align-items: end;
+}
+
+.trending-toolbar {
+  display: grid;
+  width: min(100%, 338px);
+  max-width: 338px;
+  flex: 0 1 338px;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  align-items: end;
+  gap: 10px;
+  padding: 10px;
+}
+
+.trending-currency-control {
+  min-width: 0;
+}
+
+.trending-refresh {
+  width: 44px;
+  height: 44px;
+  padding-inline: 0;
+  border-radius: var(--radius-control);
+}
+
+.trending-refresh .refresh-control-icon {
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .page-control-surface.market-toolbar {
+    padding: 13px 14px;
+  }
+}
+
+@media (max-width: 639px) {
+  .page-control-surface.market-toolbar {
+    padding: 10px;
+    border-radius: var(--radius-control);
+  }
+
+  .market-filter-grid {
+    column-gap: 9px;
+    row-gap: 10px;
+  }
+
+  .market-filter-grid .market-search-control {
+    grid-column: 1 / -1;
+  }
+
+  .market-filter-grid .market-sort-control {
+    grid-column: 1 / -1;
+  }
+
+  .market-filter-grid .market-filter-control {
+    min-width: 0;
+  }
+
+  .market-filter-grid .market-filter-control .custom-select-trigger {
+    min-height: 42px;
+    padding-inline: 10px;
+  }
+
+  .market-filter-grid .market-filter-control > span,
+  .market-filter-grid .market-sort-control > span {
+    margin-bottom: 5px;
+    font-size: 9px;
+    letter-spacing: .09em;
+  }
+
+  .trending-toolbar {
+    width: 100%;
+    max-width: none;
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) 42px;
+    gap: 9px;
+    padding: 9px;
+  }
+
+  .trending-refresh {
+    width: 42px;
+    height: 42px;
+  }
+
+  .trending-toolbar .custom-select-trigger {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 359px) {
+  .market-filter-grid .market-filter-control .custom-select-trigger {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+
+  .market-filter-grid .market-filter-control .custom-select-trigger > span {
+    min-width: 0;
+  }
+}
