@@ -3187,12 +3187,22 @@ html.lenis.lenis-smooth {
 }
 
 @media (max-width: 767px) {
+  /* Override the base .header-navigation display:flex rule on mobile. */
+  .header-navigation {
+    display: none !important;
+  }
+
+  .header-utilities {
+    display: none !important;
+  }
+
   .header-nav-layout {
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 0;
   }
 
   .header-mobile-actions {
+    display: flex !important;
     grid-column: 2;
     justify-self: end;
     gap: 8px;
