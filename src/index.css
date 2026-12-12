@@ -1667,12 +1667,12 @@ html.lenis.lenis-smooth {
 }
 
 .app-page-backdrop--top img {
-  object-position: 50% 46%;
-}
+    object-position: 50% 54%;
+  }
 
 .app-page-backdrop--trending img {
-  object-position: 50% 42%;
-}
+    object-position: 54% 46%;
+  }
 
 .app-page-backdrop--saved img {
   object-position: 50% 48%;
@@ -1733,11 +1733,11 @@ html.lenis.lenis-smooth {
   }
 
   .app-page-backdrop--top img {
-    object-position: 52% 45%;
+    object-position: 50% 54%;
   }
 
   .app-page-backdrop--trending img {
-    object-position: 52% 42%;
+    object-position: 54% 46%;
   }
 
   .app-page-backdrop--saved img {
@@ -1769,11 +1769,11 @@ html.lenis.lenis-smooth {
   }
 
   .app-page-backdrop--top img {
-    object-position: 54% 44%;
+    object-position: 50% 54%;
   }
 
   .app-page-backdrop--trending img {
-    object-position: 54% 42%;
+    object-position: 54% 46%;
   }
 
   .app-page-backdrop--saved img {

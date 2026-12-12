@@ -11,14 +11,14 @@ import SmoothScroll from "./components/SmoothScroll";
 
 const pageBackdropAssets = {
   top: {
-    desktop: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=2200&q=86",
-    tablet: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1500&q=84",
-    mobile: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=960&q=82",
+    desktop: "https://images.unsplash.com/photo-1745301954270-f139b98916eb?auto=format&fit=crop&w=2200&q=86",
+    tablet: "https://images.unsplash.com/photo-1745301954270-f139b98916eb?auto=format&fit=crop&w=1500&q=84",
+    mobile: "https://images.unsplash.com/photo-1745301954270-f139b98916eb?auto=format&fit=crop&w=960&q=82",
   },
   trending: {
-    desktop: "https://images.unsplash.com/photo-1782330389895-e9c5c7101f60?auto=format&fit=crop&crop=entropy&w=2200&q=82",
-    tablet: "https://images.unsplash.com/photo-1782330389895-e9c5c7101f60?auto=format&fit=crop&crop=entropy&w=1500&q=80",
-    mobile: "https://images.unsplash.com/photo-1782330389895-e9c5c7101f60?auto=format&fit=crop&crop=entropy&w=960&q=78",
+    desktop: "https://images.unsplash.com/photo-1748439146117-31978164865d?auto=format&fit=crop&crop=entropy&w=2200&q=82",
+    tablet: "https://images.unsplash.com/photo-1748439146117-31978164865d?auto=format&fit=crop&crop=entropy&w=1500&q=80",
+    mobile: "https://images.unsplash.com/photo-1748439146117-31978164865d?auto=format&fit=crop&crop=entropy&w=960&q=78",
   },
   saved: {
     desktop: "https://images.unsplash.com/photo-1755010062224-c00c4623490d?auto=format&fit=crop&crop=entropy&w=2200&q=82",
