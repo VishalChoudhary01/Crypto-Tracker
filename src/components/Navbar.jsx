@@ -72,7 +72,7 @@ function ThemeToggle({ theme, setTheme, compact = false }) {
   );
 }
 
-function MobileMenuToggle({ open, onClick }) {
+function MobileMenuToggle({ open, onClick, controlsId }) {
   const { ref, triggerProps } = useIconHover({ trigger: "hover" });
   const firstRender = useRef(true);
   const Icon = open ? XIcon : MenuIcon;
@@ -94,6 +94,7 @@ function MobileMenuToggle({ open, onClick }) {
       className="header-mobile-toggle inline-flex h-10 w-10 items-center justify-center"
       aria-label={open ? "Close navigation" : "Open navigation"}
       aria-expanded={open}
+      aria-controls={controlsId}
     >
       <Icon ref={ref} size={19} strokeWidth={1.7} />
     </button>
@@ -130,6 +131,17 @@ export default function Navbar() {
     setOpen(false);
   };
 
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
   return (
     <header className="site-header sticky top-0 z-50 w-full border-b border-[var(--border-subtle)]">
       <nav
@@ -152,7 +164,7 @@ export default function Navbar() {
 
         <div className="header-mobile-actions flex items-center justify-self-end md:hidden">
           <ThemeToggle theme={theme} setTheme={setTheme} compact />
-          <MobileMenuToggle open={open} onClick={() => setOpen((current) => !current)} />
+          <MobileMenuToggle open={open} controlsId="mobile-primary-navigation" onClick={() => setOpen((current) => !current)} />
         </div>
       </nav>
 
@@ -162,25 +174,27 @@ export default function Navbar() {
             <motion.button
               type="button"
               aria-label="Close navigation overlay"
-              className="fixed inset-0 z-40 bg-black/40 md:hidden"
+              className="mobile-nav-backdrop fixed inset-0 z-40 md:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setOpen(false)}
             />
-            <motion.div
-              className="mobile-nav-panel absolute left-0 right-0 top-full z-50 border-b border-[var(--border-subtle)] px-4 py-3 shadow-xl md:hidden"
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
+            <motion.nav
+              id="mobile-primary-navigation"
+              aria-label="Mobile navigation"
+              className="mobile-nav-panel absolute z-50 md:hidden"
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
             >
-              <div className="mx-auto grid max-w-[1440px] gap-0">
+              <div className="mobile-nav-items grid gap-0">
                 {links.map((link) => (
                   <AnimatedNavItem key={link.to} {...link} onSelect={choose} />
                 ))}
               </div>
-            </motion.div>
+            </motion.nav>
           </>
         )}
       </AnimatePresence>
