@@ -1409,3 +1409,19 @@ The dark theme should feel deep and calm rather than neon. The light theme shoul
 The new header and footer establish the application shell. The three existing routes retain their functionality but receive a consistent redesign. The Asset Detail Modal, autocomplete, dropdowns, toasts, and other floating layers must share the same surface, radius, motion, and z-index rules.
 
 **This document is the single source of truth for the subsequent CryptoTracker visual revamp. Preserve the existing product behavior; redesign the experience around it.**
+
+
+---
+
+## Implementation foundation — December 2026
+
+The first implementation pass adds the following shared foundations before page-by-page component redesign:
+
+- **Icons:** `lucide-react` is the static, tree-shakeable icon source. `@animateicons/react` supplies selective animated Lucide variants for intentional interaction feedback. Avoid animating every icon or using motion as decoration.
+- **Motion:** Continue using the repository's existing `motion` package and `motion/react` imports. Honor `prefers-reduced-motion`.
+- **Typography:** Use a restrained editorial hierarchy. Body and data labels stay regular; section titles use medium weight; semibold is reserved for key values and concise emphasis. Avoid blanket bold headings, oversized display typography, and dense all-caps copy. Financial figures use tabular numerals.
+- **Surface geometry:** Controls use a 6px radius, cards 9px, and larger panels 12px. Avoid pill-shaped controls and indiscriminate rounding.
+- **Theme behavior:** The selected theme is stored in local storage and applied before the app mounts to reduce theme flash. Both palettes use semantic CSS variables.
+- **Application shell:** The header and footer are shared across the three routes. The content container uses a 1440px maximum width and responsive horizontal gutters. Mobile navigation is a compact animated disclosure rather than a stretched desktop nav.
+
+This foundation does not replace the remaining page, table, trending-card, search, and detail-modal redesign work. Existing data flows and Redux/API behavior remain the source of truth.
