@@ -1505,3 +1505,11 @@ This correction preserves the existing Redux filter state, CoinGecko integration
 - Added local watchlist sorting for saved order, market cap, current price, 24-hour volume, 24-hour performance, market rank and asset name, with ascending/descending choices where relevant.
 - Replaced static header, section and remove icons with AnimateIcons hover interactions. The remove icon also starts its animation when activated.
 - Sorting remains local to Saved Coins and does not alter the persisted watchlist order.
+
+
+### Saved-state bookmark animation
+
+- Added a project-local JavaScript `BookmarkCheckIcon` based on the supplied Motion component, using the installed `motion/react` package without introducing a TypeScript build requirement or new dependencies.
+- Top Coins and Trending now render the existing plain animated bookmark when an asset is not saved and switch to the bookmark-with-check component when saved.
+- The saved-state transition calls the icon's imperative animation handle. Hover animation is also supported; reduced-motion preferences are respected.
+- The Saved Coins page retains its separate remove action; the bookmark-check denotes saved state on the places where assets can be added to the watchlist.

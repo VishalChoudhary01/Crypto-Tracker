@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { useIconHover } from "@animateicons/react";
 import { ArrowDownRight, ArrowUpRight, Flame, TrendingUp } from "lucide-react";
 import { BookmarkIcon } from "@animateicons/react/lucide";
+import { BookmarkCheckIcon } from "../components/icons/BookmarkCheckIcon";
 import { setCurrency } from "../features/filterSlice";
 import { toggleSavedCoin } from "../features/savedCoinsSlice";
 import { useGetTrendingCoinsQuery } from "../services/api";
@@ -83,7 +84,11 @@ const BookmarkAction = ({ coin, saved, onToggle }) => {
       aria-pressed={saved}
       className={`trending-bookmark inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md transition-colors ${saved ? "is-saved" : ""}`}
     >
-      <BookmarkIcon ref={ref} size={17} />
+      {saved ? (
+        <BookmarkCheckIcon ref={ref} size={17} />
+      ) : (
+        <BookmarkIcon ref={ref} size={17} />
+      )}
     </button>
   );
 };

@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { useIconHover } from "@animateicons/react";
 import { ArrowDownRight, ArrowUpRight, Coins, Database } from "lucide-react";
 import { BookmarkIcon } from "@animateicons/react/lucide";
+import { BookmarkCheckIcon } from "./icons/BookmarkCheckIcon";
 import { useGetAllCoinsQuery } from "../services/api";
 import { setCurrency, setSortBy, setPage, setPerPage, setSelectedCoinId } from "../features/filterSlice";
 import { toggleSavedCoin } from "../features/savedCoinsSlice";
@@ -59,7 +60,11 @@ function BookmarkButton({ coin, isSaved, onToggle }) {
       aria-pressed={isSaved}
       className={`market-bookmark inline-flex h-9 w-9 items-center justify-center rounded-md transition-colors ${isSaved ? "is-saved" : ""}`}
     >
-      <BookmarkIcon ref={ref} size={16} />
+      {isSaved ? (
+        <BookmarkCheckIcon ref={ref} size={16} />
+      ) : (
+        <BookmarkIcon ref={ref} size={16} />
+      )}
     </button>
   );
 }
