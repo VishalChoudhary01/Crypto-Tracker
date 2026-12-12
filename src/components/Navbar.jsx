@@ -174,7 +174,7 @@ export default function Navbar() {
             <motion.button
               type="button"
               aria-label="Close navigation overlay"
-              className="mobile-nav-backdrop fixed inset-0 z-40 md:hidden"
+              className="mobile-nav-backdrop fixed z-40 md:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
