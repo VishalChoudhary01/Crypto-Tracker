@@ -145,7 +145,7 @@ export default function Navbar() {
         className="mx-auto flex h-[68px] w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10"
         aria-label="Main navigation"
       >
-        <Logo />
+        <Logo variant="responsive" size="md" showTagline />
 
         <div className="hidden items-center gap-1 md:flex">
           {links.map((link) => (
