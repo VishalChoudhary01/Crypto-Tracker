@@ -1800,9 +1800,7 @@ html.lenis.lenis-smooth {
 /* Frosted content surfaces keep typography and financial values clear over photography. */
 .page-intro-surface {
   position: relative;
-  isolation: isolate;
   min-width: 0;
-  overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--border-strong) 84%, transparent);
   border-radius: var(--radius-panel);
   background: color-mix(in srgb, var(--surface-raised) 84%, transparent);
@@ -1812,11 +1810,6 @@ html.lenis.lenis-smooth {
   box-shadow:
     0 12px 34px rgba(0, 0, 0, .09),
     inset 0 1px 0 rgba(255, 255, 255, .10);
-}
-
-.page-intro-surface > * {
-  position: relative;
-  z-index: 1;
 }
 
 .page-section-heading {
