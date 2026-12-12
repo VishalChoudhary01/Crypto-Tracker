@@ -1453,3 +1453,14 @@ Animated icons from `@animateicons/react` must receive a ref from `useIconHover`
 - Bookmark icons respond to the full bookmark button hover and replay when saved state changes.
 - Keep Lucide static icons for non-interactive information and decoration. Do not apply animated variants indiscriminately.
 - Respect reduced-motion preferences as provided by the icon library/runtime and existing motion system.
+
+
+## Trending page implementation — December 2026
+
+- Replaced the legacy dark-only gradient cards and native currency select with the shared semantic theme surfaces and reusable custom select.
+- Retained the existing CoinGecko trending query and saved-coin Redux action.
+- Preserved each trending item’s rank, image, name, ticker, price, 24-hour change, market cap, BTC price and bookmark action.
+- Added explicit error, empty and refresh states.
+- Cards use a responsive 1/2/3/4-column grid, restrained borders, consistent radius and non-stretching action controls.
+- Bookmark animation is attached to the full button and replays when saved state changes.
+- Currency selection remains connected to the global Redux currency state. Note: the current `/search/trending` response supplies preformatted USD price and market-cap strings; this page does not perform fiat conversion for trending data. Price display uses the selected currency formatter as the existing UI did, while market-cap text is retained exactly as supplied by CoinGecko to avoid inventing a conversion.
