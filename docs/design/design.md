@@ -1441,3 +1441,15 @@ The first page redesign replaces native select controls with a reusable custom s
 - Typography remains restrained with tabular financial values and selective medium/semibold emphasis.
 
 The existing Redux and API behavior remains the source of truth. This pass does not add new market endpoints or alter the data model.
+
+
+## Animated icon interaction correction — December 2026
+
+Animated icons from `@animateicons/react` must receive a ref from `useIconHover`, with the helper's mouse enter/leave handlers attached to the full interactive control rather than relying on the icon component's small intrinsic hover area.
+
+- Navigation icons animate on the full nav item's hover and are explicitly started while their route is active.
+- Theme and mobile menu icons animate on full-button hover and replay when their respective state changes.
+- Search icon responds to the entire search field hover and focus; clearing search also triggers its animation.
+- Bookmark icons respond to the full bookmark button hover and replay when saved state changes.
+- Keep Lucide static icons for non-interactive information and decoration. Do not apply animated variants indiscriminately.
+- Respect reduced-motion preferences as provided by the icon library/runtime and existing motion system.
