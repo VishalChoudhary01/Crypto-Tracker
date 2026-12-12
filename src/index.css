@@ -123,3 +123,21 @@ button,input,select,textarea { font:inherit; } button { cursor:pointer; } button
   outline: none !important;
   box-shadow: none !important;
 }
+
+
+/* Trending page */
+.trending-card {
+  background: var(--surface);
+  border-color: var(--border-subtle);
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+.trending-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-raised);
+}
+.trending-bookmark { color: var(--text-muted); }
+.trending-bookmark:hover { color: var(--text-primary); background: var(--surface-hover); }
+.trending-bookmark.is-saved { color: var(--accent); background: var(--accent-soft); }
+.trending-refresh,.trending-retry { border-color: var(--border-strong); background: var(--surface); color: var(--text-secondary); }
+.trending-refresh:hover,.trending-retry:hover { border-color: var(--accent); color: var(--text-primary); background: var(--accent-soft); }
+.trending-empty { border-color: var(--border-subtle); background: var(--surface); }
