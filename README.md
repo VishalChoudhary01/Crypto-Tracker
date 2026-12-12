@@ -77,7 +77,7 @@ The application uses the [CoinGecko API](https://www.coingecko.com/en/api) for m
 ### Personal watchlist
 
 - Save and remove assets from the market and trending views.
-- Persist saved assets in browser \`localStorage\`.
+- Persist saved assets in browser `localStorage`.
 - Refresh saved-asset quotes using the selected display currency.
 - Sort saved assets by saved order, price, market capitalization, trading volume, 24-hour change, market rank, or name.
 - Responsive desktop table and mobile card layouts.
@@ -121,7 +121,7 @@ The application uses the [CoinGecko API](https://www.coingecko.com/en/api) for m
 | [Lucide React](https://lucide.dev/) | Interface iconography |
 | [Animateicons](https://animateicons.in/) | Animated icon interactions |
 
-The API layer uses RTK Query's \`fetchBaseQuery\`; Axios is installed in the dependency set but is not the request layer used by the current CoinGecko service.
+The API layer uses RTK Query's `fetchBaseQuery`; Axios is installed in the dependency set but is not the request layer used by the current CoinGecko service.
 
 ## Brand identity
 
@@ -129,18 +129,18 @@ CryptoTracker uses a custom C-shaped market mark with a signal line running thro
 
 **Brand components**
 
-- \`src/components/BrandMark.jsx\` — SVG mark and its animated signal path and dot.
-- \`src/components/Logo.jsx\` — reusable mark and CryptoTracker wordmark, with size and responsive variants.
-- \`public/favicon.svg\` — browser favicon using the same visual identity.
+- `src/components/BrandMark.jsx` — SVG mark and its animated signal path and dot.
+- `src/components/Logo.jsx` — reusable mark and CryptoTracker wordmark, with size and responsive variants.
+- `public/favicon.svg` — browser favicon using the same visual identity.
 
 ### Color foundations
 
 | Token | Dark theme | Light theme |
 | --- | --- | --- |
-| Canvas | \`#171719\` | \`#F6F7F8\` |
-| Primary surface | \`#232225\` | \`#FFFFFF\` |
-| Primary text | \`#F2F2F2\` | \`#232225\` |
-| Accent | Celadon \`#58D4C5\` | Teal \`#0B756D\` |
+| Canvas | `#171719` | `#F6F7F8` |
+| Primary surface | `#232225` | `#FFFFFF` |
+| Primary text | `#F2F2F2` | `#232225` |
+| Accent | Celadon `#58D4C5` | Teal `#0B756D` |
 
 The dark interface uses Sumi charcoal with Celadon accents. The light interface uses a soft neutral canvas and a deeper teal accent. Shared CSS variables keep controls, data surfaces, borders, and status colors consistent across themes.
 
@@ -167,7 +167,7 @@ The loader is sized for each viewport rather than using a large fixed canvas: ap
 
 ### Reduced motion
 
-Components using Motion read the user's reduced-motion preference where applicable. The global stylesheet also includes a \`prefers-reduced-motion\` fallback to shorten or disable CSS animations and transitions.
+Components using Motion read the user's reduced-motion preference where applicable. The global stylesheet also includes a `prefers-reduced-motion` fallback to shorten or disable CSS animations and transitions.
 
 ## Application architecture
 
@@ -186,23 +186,23 @@ The application is organized around page components, reusable interface componen
 
 | Route | Page |
 | --- | --- |
-| \`/\` | Cryptocurrency market overview |
-| \`/trending\` | Trending asset discovery |
-| \`/savedcoins\` | Personal watchlist |
+| `/` | Cryptocurrency market overview |
+| `/trending` | Trending asset discovery |
+| `/savedcoins` | Personal watchlist |
 
 ### State management
 
 The Redux store combines three areas:
 
-- \`api\` — RTK Query cache and request state.
-- \`filters\` — selected currency, sort order, pagination, search query, active section, and selected asset.
-- \`savedCoins\` — saved asset snapshots loaded from and written to browser \`localStorage\`.
+- `api` — RTK Query cache and request state.
+- `filters` — selected currency, sort order, pagination, search query, active section, and selected asset.
+- `savedCoins` — saved asset snapshots loaded from and written to browser `localStorage`.
 
 ## Data flow
 
 The UI calls RTK Query hooks. RTK Query manages request status and cached responses, while Redux slices hold shared filters and the saved-asset collection.
 
-\`\`\`mermaid
+```mermaid
 flowchart TD
     UI[React pages and components]
     Store[Redux Toolkit store]
@@ -220,28 +220,28 @@ flowchart TD
     API --> CG
     CG --> API
     API --> UI
-\`\`\`
+```
 
 Trending data follows a two-step flow: the service requests the CoinGecko trending index, extracts asset IDs, then requests market quotes for those IDs in the selected currency.
 
 ## CoinGecko API
 
-The service is defined in \`src/services/api.js\`.
+The service is defined in `src/services/api.js`.
 
 | CoinGecko endpoint | Application use |
 | --- | --- |
-| \`/coins/markets\` | Market table and refreshed watchlist quotes |
-| \`/search/trending\` | Trending asset IDs and discovery metadata |
-| \`/search\` | Cryptocurrency search suggestions |
-| \`/coins/{id}\` | Expanded asset information |
-| \`/coins/{id}/market_chart\` | Historical price, market-cap, and volume series |
+| `/coins/markets` | Market table and refreshed watchlist quotes |
+| `/search/trending` | Trending asset IDs and discovery metadata |
+| `/search` | Cryptocurrency search suggestions |
+| `/coins/{id}` | Expanded asset information |
+| `/coins/{id}/market_chart` | Historical price, market-cap, and volume series |
 
 ### Request behavior
 
 - RTK Query caches endpoint responses.
 - Unused response data is retained for the configured cache duration.
 - The default retry count in the service is 2 when no valid override is supplied.
-- HTTP 429 handling checks the response's \`Retry-After\` header and uses a 5-second fallback delay when one is not provided.
+- HTTP 429 handling checks the response's `Retry-After` header and uses a 5-second fallback delay when one is not provided.
 - The chart request has its own retry setting.
 - Query hooks expose loading, fetching, error, and refetch states to the UI.
 
@@ -257,61 +257,61 @@ Market data is subject to CoinGecko availability and rate limits. A request erro
 
 ### 1. Clone the repository
 
-\`\`\`bash
+```bash
 git clone https://github.com/VishalChoudhary01/Crypto-Tracker.git
 cd Crypto-Tracker
-\`\`\`
+```
 
 ### 2. Install dependencies
 
-\`\`\`bash
+```bash
 npm install
-\`\`\`
+```
 
 ### 3. Configure environment variables
 
-Create a local \`.env\` file in the project root:
+Create a local `.env` file in the project root:
 
-\`\`\`env
+```env
 VITE_COINGECKO_API_URL=https://api.coingecko.com/api/v3
 VITE_API_MAX_RETRIES=2
 VITE_API_CACHE_TIME=600
-\`\`\`
+```
 
 | Variable | Description | Example |
 | --- | --- | --- |
-| \`VITE_COINGECKO_API_URL\` | Base URL used by RTK Query for CoinGecko requests | \`https://api.coingecko.com/api/v3\` |
-| \`VITE_API_MAX_RETRIES\` | Maximum retry count used by the shared base query when valid | \`2\` |
-| \`VITE_API_CACHE_TIME\` | RTK Query unused-data retention duration, in seconds | \`600\` |
+| `VITE_COINGECKO_API_URL` | Base URL used by RTK Query for CoinGecko requests | `https://api.coingecko.com/api/v3` |
+| `VITE_API_MAX_RETRIES` | Maximum retry count used by the shared base query when valid | `2` |
+| `VITE_API_CACHE_TIME` | RTK Query unused-data retention duration, in seconds | `600` |
 
 The service defaults to 2 retries and 60 seconds of unused-data retention when the corresponding values are absent or invalid. The values above match the current project configuration.
 
-Keep private credentials out of source control. Vite exposes variables prefixed with \`VITE_\` to client-side code, so do not place server-only secrets in them.
+Keep private credentials out of source control. Vite exposes variables prefixed with `VITE_` to client-side code, so do not place server-only secrets in them.
 
 ### 4. Start the development server
 
-\`\`\`bash
+```bash
 npm run dev
-\`\`\`
+```
 
-Vite prints the local development URL in the terminal, usually \`http://localhost:5173\`.
+Vite prints the local development URL in the terminal, usually `http://localhost:5173`.
 
 ## Available scripts
 
 | Command | Description |
 | --- | --- |
-| \`npm run dev\` | Start the Vite development server |
-| \`npm run build\` | Create a production build in \`dist/\` |
-| \`npm run preview\` | Preview the production build locally |
-| \`npm run lint\` | Run ESLint across the project |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint across the project |
 
-There is no separate automated test script currently defined in \`package.json\`.
+There is no separate automated test script currently defined in `package.json`.
 
 ## Themes and responsive experience
 
 ### Theme system
 
-The application supports dark and light themes using CSS custom properties in \`src/index.css\`. The selected theme is stored under \`crypto-tracker-theme\` in browser \`localStorage\` and applied to the document root through \`data-theme\`.
+The application supports dark and light themes using CSS custom properties in `src/index.css`. The selected theme is stored under `crypto-tracker-theme` in browser `localStorage` and applied to the document root through `data-theme`.
 
 The market interface, navigation, controls, loader, and supporting surfaces read from the same theme tokens.
 
@@ -327,7 +327,7 @@ Lenis is configured for smooth wheel scrolling, anchor links, and reduced-motion
 
 The following is the current source layout, focusing on the files that make up the application:
 
-\`\`\`text
+```text
 Crypto-Tracker/
 ├── public/
 │   ├── favicon.svg
@@ -372,29 +372,29 @@ Crypto-Tracker/
 ├── package.json
 ├── vercel.json
 └── vite.config.js
-\`\`\`
+```
 
 ### Important files
 
 | File | Responsibility |
 | --- | --- |
-| \`src/main.jsx\` | React entry point and root background wrapper |
-| \`src/App.jsx\` | Redux provider, routes, shared layout, page backdrops, and modal |
-| \`src/app/store.js\` | Redux store and RTK Query middleware |
-| \`src/services/api.js\` | CoinGecko endpoint definitions and request behavior |
-| \`src/features/filterSlice.js\` | Market filters, currency, pagination, and selected coin |
-| \`src/features/savedCoinsSlice.js\` | Saved-asset state and localStorage persistence |
-| \`src/components/CoinTable.jsx\` | Main market table and discovery controls |
-| \`src/components/Searchbar.jsx\` | Debounced, keyboard-accessible asset search |
-| \`src/pages/Trending.jsx\` | Trending asset discovery |
-| \`src/pages/SavedCoin.jsx\` | Saved assets, quote refresh, and watchlist sorting |
-| \`src/pages/DetailsCryptoModal.jsx\` | Asset information and historical charts |
-| \`src/components/Logo.jsx\` | Reusable logo and wordmark |
-| \`src/components/BrandMark.jsx\` | SVG brand mark and signal animation |
-| \`src/components/Loader.jsx\` | Page and inline loading indicators |
-| \`src/components/Navbar.jsx\` | Responsive navigation and theme toggle |
-| \`src/components/SmoothScroll.jsx\` | Lenis initialization and cleanup |
-| \`src/index.css\` | Design tokens, theme rules, layout styles, and responsive behavior |
+| `src/main.jsx` | React entry point and root background wrapper |
+| `src/App.jsx` | Redux provider, routes, shared layout, page backdrops, and modal |
+| `src/app/store.js` | Redux store and RTK Query middleware |
+| `src/services/api.js` | CoinGecko endpoint definitions and request behavior |
+| `src/features/filterSlice.js` | Market filters, currency, pagination, and selected coin |
+| `src/features/savedCoinsSlice.js` | Saved-asset state and localStorage persistence |
+| `src/components/CoinTable.jsx` | Main market table and discovery controls |
+| `src/components/Searchbar.jsx` | Debounced, keyboard-accessible asset search |
+| `src/pages/Trending.jsx` | Trending asset discovery |
+| `src/pages/SavedCoin.jsx` | Saved assets, quote refresh, and watchlist sorting |
+| `src/pages/DetailsCryptoModal.jsx` | Asset information and historical charts |
+| `src/components/Logo.jsx` | Reusable logo and wordmark |
+| `src/components/BrandMark.jsx` | SVG brand mark and signal animation |
+| `src/components/Loader.jsx` | Page and inline loading indicators |
+| `src/components/Navbar.jsx` | Responsive navigation and theme toggle |
+| `src/components/SmoothScroll.jsx` | Lenis initialization and cleanup |
+| `src/index.css` | Design tokens, theme rules, layout styles, and responsive behavior |
 
 ## Current scope and future work
 
@@ -415,10 +415,10 @@ The project is deployed on [Vercel](https://vercel.com/).
 
 - **Live application:** [crypto-currency-trackers.vercel.app](https://crypto-currency-trackers.vercel.app)
 - **Repository:** [VishalChoudhary01/Crypto-Tracker](https://github.com/VishalChoudhary01/Crypto-Tracker)
-- **Build command:** \`npm run build\`
-- **Output directory:** \`dist/\` (Vite default)
+- **Build command:** `npm run build`
+- **Output directory:** `dist/` (Vite default)
 
-The Vercel rewrite configuration forwards the \`/trending\` and \`/savedcoins\` routes to the SPA entry point so client-side routing can resolve them.
+The Vercel rewrite configuration forwards the `/trending` and `/savedcoins` routes to the SPA entry point so client-side routing can resolve them.
 
 ## Attribution and disclaimer
 
