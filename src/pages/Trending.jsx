@@ -17,7 +17,6 @@ const currencyOptions = [
   { value: "usd", label: "USD · US Dollar" },
   { value: "eur", label: "EUR · Euro" },
   { value: "gbp", label: "GBP · British Pound" },
-  { value: "jpy", label: "JPY · Japanese Yen" },
 ];
 
 const parseAmount = (value) => {
@@ -27,15 +26,37 @@ const parseAmount = (value) => {
   return Number.isFinite(parsed) ? parsed : null;
 };
 
-const formatPrice = (value) => {
+const currencyLocale = (currency) => currency === "inr" ? "en-IN" : "en-US";
+
+const formatPrice = (value, currency) => {
   const amount = parseAmount(value);
   if (amount === null) return "—";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 6,
-  }).format(amount);
+  try {
+    return new Intl.NumberFormat(currencyLocale(currency), {
+      style: "currency",
+      currency: currency.toUpperCase(),
+      minimumFractionDigits: 2,
+      maximumFractionDigits: amount > 0 && amount < 1 ? 8 : 2,
+    }).format(amount);
+  } catch {
+    return "—";
+  }
+};
+
+const formatCompactCurrency = (value, currency) => {
+  const amount = parseAmount(value);
+  if (amount === null) return "—";
+  try {
+    return new Intl.NumberFormat(currencyLocale(currency), {
+      style: "currency",
+      currency: currency.toUpperCase(),
+      notation: "compact",
+      compactDisplay: "short",
+      maximumFractionDigits: 2,
+    }).format(amount);
+  } catch {
+    return "—";
+  }
 };
 
 const BookmarkAction = ({ coin, saved, onToggle }) => {
@@ -78,7 +99,7 @@ const TrendingCoins = () => {
     isFetching,
     isError,
     refetch,
-  } = useGetTrendingCoinsQuery();
+  } = useGetTrendingCoinsQuery(currency);
 
   const isSaved = (coinId) => savedCoins.some((coin) => coin.id === coinId);
 
@@ -87,12 +108,13 @@ const TrendingCoins = () => {
     symbol: coin.symbol,
     name: coin.name,
     image: coin.large || coin.thumb,
-    current_price: coin.data?.price || 0,
+    current_price: coin.market_quote?.current_price ?? 0,
     price_btc: coin.price_btc,
-    market_cap: coin.data?.market_cap || "$0",
-    total_volume: coin.data?.total_volume || "$0",
-    price_change_percentage_24h: coin.data?.price_change_percentage_24h?.usd || 0,
-    market_cap_rank: coin.market_cap_rank,
+    market_cap: coin.market_quote?.market_cap ?? 0,
+    total_volume: coin.market_quote?.total_volume ?? 0,
+    price_change_percentage_24h: coin.market_quote?.price_change_percentage_24h ?? 0,
+    market_cap_rank: coin.market_quote?.market_cap_rank ?? coin.market_cap_rank,
+    currency,
   });
 
   const handleSaveCoin = (coin) => {
@@ -174,7 +196,8 @@ const TrendingCoins = () => {
           className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
         >
           {trendingCoins.map((coin, index) => {
-            const change = Number(coin.data?.price_change_percentage_24h?.usd ?? 0);
+            const quote = coin.market_quote;
+            const change = Number(quote?.price_change_percentage_24h ?? 0);
             const positive = change >= 0;
             const saved = isSaved(coin.id);
             return (
@@ -212,9 +235,9 @@ const TrendingCoins = () => {
 
                   <div className="trending-price-row mb-5 flex min-w-0 items-end justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="trending-meta-label mb-1.5">Market price <span>· USD</span></p>
+                      <p className="trending-meta-label mb-1.5">Market price <span>· {currency.toUpperCase()}</span></p>
                       <p className="trending-price-value truncate tabular-nums text-[var(--text-primary)]">
-                        {formatPrice(coin.data?.price)}
+                        {formatPrice(quote?.current_price, currency)}
                       </p>
                     </div>
                     <div className={`trending-change shrink-0 ${positive ? "is-positive" : "is-negative"}`}>
@@ -229,8 +252,8 @@ const TrendingCoins = () => {
                   <dl className="trending-metrics grid grid-cols-2 gap-4 pt-4">
                     <div className="min-w-0">
                       <dt className="trending-meta-label mb-1.5">Market cap</dt>
-                      <dd className="truncate text-[12px] font-medium tabular-nums text-[var(--text-primary)]" title={coin.data?.market_cap || undefined}>
-                        {coin.data?.market_cap || "—"}
+                      <dd className="truncate text-[12px] font-medium tabular-nums text-[var(--text-primary)]" title={formatPrice(quote?.market_cap, currency)}>
+                        {formatCompactCurrency(quote?.market_cap, currency)}
                       </dd>
                     </div>
                     <div className="min-w-0">

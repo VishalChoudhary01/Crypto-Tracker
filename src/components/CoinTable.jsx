@@ -21,10 +21,10 @@ const currencyOptions = [
 ];
 const pageOptions = [10, 20, 50, 100].map((value) => ({ value: String(value), label: `Show ${value}` }));
 const sortOptions = [
-  { value: "Market_Cap_desc", label: "Market cap · Highest" },
-  { value: "Market_Cap_asc", label: "Market cap · Lowest" },
-  { value: "Volume_desc", label: "Volume · Highest" },
-  { value: "Volume_asc", label: "Volume · Lowest" },
+  { value: "market_cap_desc", label: "Market cap · Highest" },
+  { value: "market_cap_asc", label: "Market cap · Lowest" },
+  { value: "volume_desc", label: "Volume · Highest" },
+  { value: "volume_asc", label: "Volume · Lowest" },
 ];
 
 const formatCurrency = (value, currency, maximumFractionDigits = 2) => {

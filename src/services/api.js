@@ -1,59 +1,122 @@
-// api.js (updated)
-import { createApi, fetchBaseQuery, retry } from '@reduxjs/toolkit/query/react';
+import { createApi, fetchBaseQuery, retry } from "@reduxjs/toolkit/query/react";
+
+const configuredRetries = Number(import.meta.env.VITE_API_MAX_RETRIES);
+const configuredCacheTime = Number(import.meta.env.VITE_API_CACHE_TIME);
+const maxRetries = Number.isFinite(configuredRetries) && configuredRetries >= 0
+  ? configuredRetries
+  : 2;
+const keepUnusedDataFor = Number.isFinite(configuredCacheTime) && configuredCacheTime >= 0
+  ? configuredCacheTime
+  : 60;
+
+const rawBaseQuery = fetchBaseQuery({
+  baseUrl: import.meta.env.VITE_COINGECKO_API_URL,
+});
 
 const staggeredBaseQuery = retry(
   async (args, api, extraOptions) => {
-    const result = await fetchBaseQuery({ 
-      baseUrl: import.meta.env.VITE_COINGECKO_API_URL,
-    })(args, api, extraOptions);
+    const result = await rawBaseQuery(args, api, extraOptions);
 
     if (result.error?.status === 429) {
-      const retryAfter = result.meta?.response?.headers.get('Retry-After') || 5;
-      await new Promise(resolve => setTimeout(resolve, retryAfter * 1000));
+      const retryAfterHeader = result.meta?.response?.headers.get("Retry-After");
+      const retryAfterSeconds = Number(retryAfterHeader);
+      const waitSeconds = Number.isFinite(retryAfterSeconds) && retryAfterSeconds > 0
+        ? retryAfterSeconds
+        : 5;
+
+      await new Promise((resolve) => setTimeout(resolve, waitSeconds * 1000));
       retry.fail(result.error);
     }
+
     return result;
   },
-  {
-    maxRetries: parseInt(import.meta.env.VITE_API_MAX_RETRIES),
-  }
+  { maxRetries }
 );
 
 export const api = createApi({
-  reducerPath: 'api',
+  reducerPath: "api",
   baseQuery: staggeredBaseQuery,
-  keepUnusedDataFor: parseInt(import.meta.env.VITE_API_CACHE_TIME), 
+  keepUnusedDataFor,
   endpoints: (builder) => ({
     getAllCoins: builder.query({
-      query: ({ currency, order, perPage, page, ids }) => 
-        `/coins/markets?vs_currency=${currency}&order=${order}&per_page=${perPage}&page=${page}${
-          ids ? `&ids=${ids}` : ''
-        }`,
+      query: ({ currency, order, perPage, page, ids }) => ({
+        url: "/coins/markets",
+        params: {
+          vs_currency: currency,
+          order,
+          per_page: perPage,
+          page,
+          ...(ids ? { ids } : {}),
+        },
+      }),
     }),
+
     getTrendingCoins: builder.query({
-      query: () => '/search/trending',
-      transformResponse: (response) => response.coins?.map(coin => coin.item) || []
+      async queryFn(currency = "inr", _queryApi, _extraOptions, baseQuery) {
+        const trendingResult = await baseQuery("/search/trending");
+        if (trendingResult.error) return { error: trendingResult.error };
+
+        const items = trendingResult.data?.coins?.map(({ item }) => item).filter(Boolean) ?? [];
+        if (items.length === 0) return { data: [] };
+
+        const ids = [...new Set(items.map((item) => item.id).filter(Boolean))];
+        if (ids.length === 0) return { data: [] };
+
+        const marketResult = await baseQuery({
+          url: "/coins/markets",
+          params: {
+            vs_currency: currency,
+            ids: ids.join(","),
+            order: "market_cap_desc",
+            per_page: ids.length,
+            page: 1,
+            sparkline: false,
+            price_change_percentage: "24h",
+          },
+        });
+
+        if (marketResult.error) return { error: marketResult.error };
+
+        const marketQuotes = new Map(
+          (marketResult.data ?? []).map((coin) => [coin.id, coin])
+        );
+
+        return {
+          data: items.map((item) => ({
+            ...item,
+            market_quote: marketQuotes.get(item.id) ?? null,
+          })),
+        };
+      },
     }),
+
     getSearchCoins: builder.query({
-      query: (query) => `/search?query=${query}`,
-      transformResponse: (response) => response.coins.map(coin => ({
+      query: (query) => ({
+        url: "/search",
+        params: { query },
+      }),
+      transformResponse: (response) => (response.coins ?? []).map((coin) => ({
         id: coin.id,
         name: coin.name,
         symbol: coin.symbol,
         market_cap_rank: coin.market_cap_rank,
         thumb: coin.thumb,
-        large: coin.large
-      }))
+        large: coin.large,
+      })),
     }),
+
     getCoinById: builder.query({
-      query: (id) => `/coins/${id}`,
+      query: (id) => `/coins/${encodeURIComponent(id)}`,
     }),
+
     getCoinMarketChart: builder.query({
-      query: ({ id, currency, days }) => 
-        `/coins/${id}/market_chart?vs_currency=${currency}&days=${days}`,
+      query: ({ id, currency, days }) => ({
+        url: `/coins/${encodeURIComponent(id)}/market_chart`,
+        params: { vs_currency: currency, days },
+      }),
       extraOptions: { maxRetries: 2 },
     }),
-  })
+  }),
 });
 
 export const {
@@ -61,5 +124,5 @@ export const {
   useGetTrendingCoinsQuery,
   useGetSearchCoinsQuery,
   useGetCoinMarketChartQuery,
-  useGetCoinByIdQuery
+  useGetCoinByIdQuery,
 } = api;
