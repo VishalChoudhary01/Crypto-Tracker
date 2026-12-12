@@ -2430,17 +2430,44 @@ html.lenis.lenis-smooth {
 /* Directional pulse-flow interaction shared across the trading interface. */
 :root {
   --crypto-hover-glint: rgba(88, 212, 197, .24);
-  --crypto-hover-row: rgba(88, 212, 197, .085);
+  --crypto-table-pulse: rgba(88, 212, 197, .20);
+  --crypto-table-pulse-soft: rgba(88, 212, 197, .08);
 }
 
 :root[data-theme="dark"] {
   --crypto-hover-glint: rgba(88, 212, 197, .25);
-  --crypto-hover-row: rgba(88, 212, 197, .105);
+  --crypto-table-pulse: rgba(88, 212, 197, .22);
+  --crypto-table-pulse-soft: rgba(88, 212, 197, .09);
 }
 
 :root[data-theme="light"] {
   --crypto-hover-glint: rgba(44, 153, 140, .17);
-  --crypto-hover-row: rgba(44, 153, 140, .075);
+  --crypto-table-pulse: rgba(44, 153, 140, .16);
+  --crypto-table-pulse-soft: rgba(44, 153, 140, .065);
+}
+
+.crypto-table-pulse-cell {
+  background-image: linear-gradient(
+    105deg,
+    transparent 39%,
+    var(--crypto-table-pulse-soft) 46%,
+    var(--crypto-table-pulse) 50%,
+    var(--crypto-table-pulse-soft) 54%,
+    transparent 61%
+  );
+  background-size: 220% 100%;
+  background-position: 100% 0%;
+  background-repeat: no-repeat;
+  transition: background-color 180ms ease;
+}
+
+.market-table-row:hover > .crypto-table-pulse-cell,
+.saved-table-row:hover > .crypto-table-pulse-cell {
+  background-color: var(--surface-hover);
+}
+
+.market-table-row:focus-visible > .crypto-table-pulse-cell {
+  background-color: var(--surface-hover);
 }
 
 .crypto-hover-flow {
@@ -2513,11 +2540,6 @@ html.lenis.lenis-smooth {
   }
 }
 
-@keyframes crypto-table-row-flow {
-  from { background-position: -55% 0; }
-  to { background-position: 155% 0; }
-}
-
 @media (hover: hover) and (pointer: fine) {
   .crypto-hover-flow:hover::after {
     animation: crypto-hover-flow 680ms cubic-bezier(.16, 1, .3, 1) both;
@@ -2528,29 +2550,6 @@ html.lenis.lenis-smooth {
     box-shadow:
       0 16px 34px rgba(10, 12, 16, .075),
       0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent);
-  }
-
-  .market-table-row,
-  .saved-table-row {
-    background-repeat: no-repeat;
-    background-size: 42% 100%;
-    background-position: -55% 0;
-    transition: background-color 180ms ease;
-  }
-
-  .market-table-row:hover,
-  .saved-table-row:hover {
-    background-color: var(--surface-hover);
-    background-image: linear-gradient(
-      95deg,
-      transparent 0%,
-      color-mix(in srgb, var(--crypto-hover-row) 34%, transparent) 28%,
-      var(--crypto-hover-row) 50%,
-      color-mix(in srgb, var(--crypto-hover-row) 34%, transparent) 72%,
-      transparent 100%
-    );
-    /* Keep the directional pulse moving for as long as the row is hovered. */
-    animation: crypto-table-row-flow 1.8s linear infinite;
   }
 
   .custom-select-trigger.crypto-hover-flow:hover,
@@ -2580,9 +2579,11 @@ html.lenis.lenis-smooth {
 @media (prefers-reduced-motion: reduce) {
   .crypto-hover-flow,
   .market-table-row,
-  .saved-table-row {
+  .saved-table-row,
+  .crypto-table-pulse-cell {
     transition: none !important;
     animation: none !important;
+    background-image: none !important;
   }
 
   .crypto-hover-flow::after {

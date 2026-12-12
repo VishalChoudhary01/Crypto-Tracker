@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useIconHover } from "@animateicons/react";
 import { BookmarkIcon, ChartNoAxesCombinedIcon, Trash2Icon } from "@animateicons/react/lucide";
 import { Link } from "react-router";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -15,6 +15,7 @@ import CustomSelect from "../components/CustomSelect";
 import { useGetAllCoinsQuery } from "../services/api";
 import Toast from "../components/Toast";
 import RefreshButton from "../components/RefreshButton";
+import { TableMotionCell, tableRowMotionVariants } from "../components/TableMotion";
 
 const formatCurrency = (value, currency, maximumFractionDigits) => {
   const amount = Number(value);
@@ -115,6 +116,7 @@ function AnimatedTrashIcon() {
 
 
 function SavedAssetRow({ coin, onRemove }) {
+  const prefersReducedMotion = useReducedMotion();
   const change = Number(coin.price_change_percentage_24h);
   const hasChange = Number.isFinite(change);
   const positive = hasChange && change >= 0;
@@ -122,14 +124,16 @@ function SavedAssetRow({ coin, onRemove }) {
   return (
     <motion.tr
       layout
-      initial={{ opacity: 0, y: 5 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -5 }}
-      transition={{ duration: 0.18, ease: "easeOut" }}
+      variants={tableRowMotionVariants}
+      initial="rest"
+      animate="visible"
+      exit="exit"
+      whileHover={prefersReducedMotion ? undefined : "hover"}
+      transition={{ layout: { duration: 0.18, ease: "easeOut" } }}
       className="saved-table-row"
     >
-      <td className="saved-rank-cell tabular-nums">#{coin.market_cap_rank ?? "—"}</td>
-      <td>
+      <TableMotionCell className="saved-rank-cell tabular-nums">#{coin.market_cap_rank ?? "—"}</TableMotionCell>
+      <TableMotionCell>
         <div className="flex min-w-0 items-center gap-3">
           <img
             src={coin.image}
@@ -142,25 +146,25 @@ function SavedAssetRow({ coin, onRemove }) {
             <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[var(--text-muted)]">{coin.symbol}</p>
           </div>
         </div>
-      </td>
-      <td className="whitespace-nowrap text-right text-[12px] font-medium tabular-nums text-[var(--text-primary)]">
+      </TableMotionCell>
+      <TableMotionCell className="whitespace-nowrap text-right text-[12px] font-medium tabular-nums text-[var(--text-primary)]">
         {formatPrice(coin.current_price, coin.currency)}
-      </td>
-      <td className="text-right">
+      </TableMotionCell>
+      <TableMotionCell className="text-right">
         {hasChange ? (
           <span className={`inline-flex items-center justify-end gap-1 whitespace-nowrap text-[12px] font-medium tabular-nums ${positive ? "market-positive" : "market-negative"}`}>
             {positive ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
             {formatChange(change)}
           </span>
         ) : <span className="text-[12px] text-[var(--text-muted)]">—</span>}
-      </td>
-      <td className="whitespace-nowrap text-right text-[12px] tabular-nums text-[var(--text-secondary)]">
+      </TableMotionCell>
+      <TableMotionCell className="whitespace-nowrap text-right text-[12px] tabular-nums text-[var(--text-secondary)]">
         {formatCompactCurrency(coin.total_volume, coin.currency)}
-      </td>
-      <td className="whitespace-nowrap text-right text-[12px] tabular-nums text-[var(--text-secondary)]">
+      </TableMotionCell>
+      <TableMotionCell className="whitespace-nowrap text-right text-[12px] tabular-nums text-[var(--text-secondary)]">
         {formatCompactCurrency(coin.market_cap, coin.currency)}
-      </td>
-      <td className="text-right">
+      </TableMotionCell>
+      <TableMotionCell className="text-right">
         <button
           type="button"
           onClick={() => onRemove(coin)}
@@ -170,7 +174,7 @@ function SavedAssetRow({ coin, onRemove }) {
         >
           <AnimatedTrashIcon />
         </button>
-      </td>
+      </TableMotionCell>
     </motion.tr>
   );
 }

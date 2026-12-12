@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useIconHover } from "@animateicons/react";
 import { ArrowDownRight, ArrowUpRight, Coins } from "lucide-react";
 import { BookmarkIcon } from "@animateicons/react/lucide";
@@ -13,6 +13,7 @@ import Loader from "./Loader";
 import SearchBar from "./Searchbar";
 import CustomSelect from "./CustomSelect";
 import RefreshButton from "./RefreshButton";
+import { TableMotionCell, tableRowMotionVariants } from "./TableMotion";
 
 const currencyOptions = [
   { value: "inr", label: "INR · Indian Rupee" },
@@ -70,6 +71,7 @@ function BookmarkButton({ coin, isSaved, onToggle }) {
 }
 
 const CoinTable = () => {
+  const prefersReducedMotion = useReducedMotion();
   const dispatch = useDispatch();
   const [showFeedback, setShowFeedback] = useState(null);
   const { currency, sortBy, page, perPage, selectedCoinId } = useSelector((state) => state.filters);
@@ -151,22 +153,24 @@ const CoinTable = () => {
                   const positive = Number(coin.price_change_percentage_24h) >= 0;
                   const change = coin.price_change_percentage_24h;
                   return (
-                    <tr key={coin.id} onClick={() => openCoin(coin)} onKeyDown={(event) => { if (event.key === "Enter") openCoin(coin); }}
+                    <motion.tr key={coin.id} onClick={() => openCoin(coin)} onKeyDown={(event) => { if (event.key === "Enter") openCoin(coin); }}
+                      variants={tableRowMotionVariants} initial="visible" animate="visible"
+                      whileHover={prefersReducedMotion ? undefined : "hover"}
                       tabIndex={0} aria-label={`View ${coin.name} details`} className="market-table-row cursor-pointer">
-                      <td className="rank-cell tabular-nums">#{coin.market_cap_rank ?? "—"}</td>
-                      <td><div className="flex min-w-0 items-center gap-3">
+                      <TableMotionCell className="rank-cell tabular-nums">#{coin.market_cap_rank ?? "—"}</TableMotionCell>
+                      <TableMotionCell><div className="flex min-w-0 items-center gap-3">
                         <img src={coin.image} alt="" loading="lazy" className="h-8 w-8 shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] object-contain p-1" />
                         <div className="min-w-0"><p className="truncate text-[13px] font-medium text-[var(--text-primary)]">{coin.name}</p><p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[var(--text-muted)]">{coin.symbol}</p></div>
-                      </div></td>
-                      <td className="whitespace-nowrap text-right font-medium tabular-nums text-[var(--text-primary)]">{formatCurrency(coin.current_price, currency, 6)}</td>
-                      <td className="whitespace-nowrap text-right text-[12px] tabular-nums text-[var(--text-secondary)]">{formatCurrency(coin.total_volume, currency, 0)}</td>
-                      <td className="whitespace-nowrap text-right text-[12px] tabular-nums text-[var(--text-secondary)]">{formatCurrency(coin.market_cap, currency, 0)}</td>
-                      <td className="text-right"><span className={`inline-flex items-center justify-end gap-1 whitespace-nowrap text-[12px] font-medium tabular-nums ${positive ? "market-positive" : "market-negative"}`}>
+                      </div></TableMotionCell>
+                      <TableMotionCell className="whitespace-nowrap text-right font-medium tabular-nums text-[var(--text-primary)]">{formatCurrency(coin.current_price, currency, 6)}</TableMotionCell>
+                      <TableMotionCell className="whitespace-nowrap text-right text-[12px] tabular-nums text-[var(--text-secondary)]">{formatCurrency(coin.total_volume, currency, 0)}</TableMotionCell>
+                      <TableMotionCell className="whitespace-nowrap text-right text-[12px] tabular-nums text-[var(--text-secondary)]">{formatCurrency(coin.market_cap, currency, 0)}</TableMotionCell>
+                      <TableMotionCell className="text-right"><span className={`inline-flex items-center justify-end gap-1 whitespace-nowrap text-[12px] font-medium tabular-nums ${positive ? "market-positive" : "market-negative"}`}>
                         {positive ? <ArrowUpRight size={14}/> : <ArrowDownRight size={14}/>}
                         {change == null ? "—" : `${Math.abs(Number(change)).toFixed(2)}%`}
-                      </span></td>
-                      <td className="text-center"><BookmarkButton coin={coin} isSaved={isSaved(coin.id)} onToggle={handleBookmark} /></td>
-                    </tr>
+                      </span></TableMotionCell>
+                      <TableMotionCell className="text-center"><BookmarkButton coin={coin} isSaved={isSaved(coin.id)} onToggle={handleBookmark} /></TableMotionCell>
+                    </motion.tr>
                   );
                 }) : (
                   <tr><td colSpan="7" className="px-5 py-14 text-center">
