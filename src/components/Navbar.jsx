@@ -16,9 +16,9 @@ import Logo from "./Logo";
 import { setActiveSection } from "../features/filterSlice";
 
 const links = [
-  { to: "/", label: "Top Coins", section: "all", Icon: ChartNoAxesCombinedIcon },
+  { to: "/", label: "Markets", section: "all", Icon: ChartNoAxesCombinedIcon },
   { to: "/trending", label: "Trending", section: "trending", Icon: TrendingUpIcon },
-  { to: "/savedcoins", label: "Saved Coins", section: "saved", Icon: BookmarkIcon },
+  { to: "/savedcoins", label: "Watchlist", section: "saved", Icon: BookmarkIcon },
 ];
 
 function AnimatedNavItem({ to, label, section, Icon, onSelect }) {
@@ -39,11 +39,12 @@ function AnimatedNavItem({ to, label, section, Icon, onSelect }) {
       onMouseEnter={triggerProps.onMouseEnter}
       onMouseLeave={triggerProps.onMouseLeave}
       className={({ isActive: active }) =>
-        `nav-link inline-flex min-h-10 items-center gap-2 rounded-md px-3 text-[13px] transition-colors ${active ? "nav-link-active" : ""}`
+        `header-nav-link inline-flex min-h-10 items-center gap-2.5 rounded-lg px-3.5 text-[12px] transition-colors ${active ? "is-active" : ""}`
       }
     >
-      <Icon ref={ref} size={16} />
+      <Icon ref={ref} size={16} strokeWidth={1.8} />
       <span>{label}</span>
+      {isActive && <motion.span layoutId="header-nav-indicator" className="header-nav-indicator" transition={{ type: "spring", stiffness: 420, damping: 34 }} aria-hidden="true" />}
     </NavLink>
   );
 }
@@ -51,7 +52,7 @@ function AnimatedNavItem({ to, label, section, Icon, onSelect }) {
 function ThemeToggle({ theme, setTheme, compact = false }) {
   const { ref, triggerProps } = useIconHover({ trigger: "hover" });
   const firstRender = useRef(true);
-  const Icon = theme === "dark" ? SunIcon : MoonIcon;
+  const Icon = theme === "dark" ? MoonIcon : SunIcon;
 
   useEffect(() => {
     if (firstRender.current) {
@@ -67,15 +68,13 @@ function ThemeToggle({ theme, setTheme, compact = false }) {
       onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
       onMouseEnter={triggerProps.onMouseEnter}
       onMouseLeave={triggerProps.onMouseLeave}
-      className={`theme-toggle inline-flex items-center justify-center gap-2 rounded-md border border-[var(--border-subtle)] text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] ${compact ? "h-10 w-10" : "h-9 px-3"}`}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      className={`header-theme-toggle inline-flex items-center justify-center gap-2.5 rounded-lg border text-[var(--text-secondary)] transition-colors ${compact ? "h-10 w-10" : "h-10 px-3.5"}`}
+      aria-label={`Current theme: ${theme}. Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      title={`Current theme: ${theme}. Switch to ${theme === "dark" ? "light" : "dark"} mode`}
     >
-      <Icon ref={ref} size={17} />
+      <span className="header-theme-icon" aria-hidden="true"><Icon ref={ref} size={16} /></span>
       {!compact && (
-        <span className="text-xs font-medium">
-          {theme === "dark" ? "Light mode" : "Dark mode"}
-        </span>
+        <span className="header-theme-label">{theme === "dark" ? "DARK" : "LIGHT"}</span>
       )}
     </button>
   );
@@ -100,7 +99,7 @@ function MobileMenuToggle({ open, onClick }) {
       onClick={onClick}
       onMouseEnter={triggerProps.onMouseEnter}
       onMouseLeave={triggerProps.onMouseLeave}
-      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[var(--border-subtle)] text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+      className="header-mobile-toggle inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors"
       aria-label={open ? "Close navigation" : "Open navigation"}
       aria-expanded={open}
     >
@@ -147,13 +146,13 @@ export default function Navbar() {
       >
         <Logo variant="responsive" size="md" showTagline />
 
-        <div className="hidden items-center gap-1 md:flex">
-          {links.map((link) => (
-            <AnimatedNavItem key={link.to} {...link} onSelect={choose} />
-          ))}
-        </div>
-
-        <div className="hidden md:block">
+        <div className="hidden items-center gap-5 md:flex">
+          <div className="header-navigation" aria-label="Primary navigation">
+            {links.map((link) => (
+              <AnimatedNavItem key={link.to} {...link} onSelect={choose} />
+            ))}
+          </div>
+          <span className="header-control-divider" aria-hidden="true" />
           <ThemeToggle theme={theme} setTheme={setTheme} />
         </div>
 
