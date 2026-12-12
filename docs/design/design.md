@@ -1496,3 +1496,12 @@ This correction preserves the existing Redux filter state, CoinGecko integration
 - The page preserves saved order while merging in current market quotes. If live quote fetching is pending or fails, asset identity and remove actions remain available; no old-currency numeric snapshot is relabelled as the currently selected currency.
 - Added a watchlist count, selected-currency context, shared animated refresh control, accessible remove actions, loading/error notices, and useful empty-state navigation to Top Coins and Trending.
 - Desktop table and mobile cards use the same typography, semantic status colors, border tokens, restrained radii and spacing conventions as the other redesigned pages.
+
+
+### Saved Coins watchlist controls refinement
+
+- Added the shared custom dropdown for display currency and watchlist sorting, aligned with Top Coins and Trending.
+- Currency selection dispatches the shared `setCurrency` action, refreshing market quotes using INR, USD, EUR or GBP across the app.
+- Added local watchlist sorting for saved order, market cap, current price, 24-hour volume, 24-hour performance, market rank and asset name, with ascending/descending choices where relevant.
+- Replaced static header, section and remove icons with AnimateIcons hover interactions. The remove icon also starts its animation when activated.
+- Sorting remains local to Saved Coins and does not alter the persisted watchlist order.

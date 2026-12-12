@@ -604,3 +604,29 @@ button,input,select,textarea { font:inherit; } button { cursor:pointer; } button
     animation: none;
   }
 }
+
+
+/* Saved watchlist controls and interactive icon motion. */
+.saved-toolbar {
+  border-color: var(--border-subtle);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface-raised) 90%, transparent),
+    color-mix(in srgb, var(--surface) 94%, transparent)
+  );
+}
+.saved-toolbar .custom-select-trigger {
+  min-height: 44px;
+  border-radius: var(--radius-control);
+}
+.saved-toolbar .custom-select-menu {
+  border-radius: var(--radius-control);
+}
+.saved-page .custom-select-option {
+  min-height: 40px;
+}
+@media (max-width: 639px) {
+  .saved-toolbar .saved-refresh {
+    width: 100%;
+  }
+}

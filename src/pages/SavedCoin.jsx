@@ -1,16 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useIconHover } from "@animateicons/react";
+import { BookmarkIcon, ChartNoAxesCombinedIcon, Trash2Icon } from "@animateicons/react/lucide";
 import { Link } from "react-router";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  Bookmark,
-  ChartNoAxesCombined,
   Search,
-  Trash2,
 } from "lucide-react";
+import { setCurrency } from "../features/filterSlice";
 import { toggleSavedCoin } from "../features/savedCoinsSlice";
+import CustomSelect from "../components/CustomSelect";
 import { useGetAllCoinsQuery } from "../services/api";
 import Toast from "../components/Toast";
 import RefreshButton from "../components/RefreshButton";
@@ -59,6 +60,59 @@ const formatChange = (value) => {
   if (!Number.isFinite(change)) return "—";
   return `${change > 0 ? "+" : ""}${change.toFixed(2)}%`;
 };
+
+const currencyOptions = [
+  { value: "inr", label: "INR · Indian Rupee" },
+  { value: "usd", label: "USD · US Dollar" },
+  { value: "eur", label: "EUR · Euro" },
+  { value: "gbp", label: "GBP · British Pound" },
+];
+
+const sortOptions = [
+  { value: "saved_order", label: "Recently saved" },
+  { value: "market_cap_desc", label: "Market cap · Highest" },
+  { value: "market_cap_asc", label: "Market cap · Lowest" },
+  { value: "price_desc", label: "Price · Highest" },
+  { value: "price_asc", label: "Price · Lowest" },
+  { value: "volume_desc", label: "Volume · Highest" },
+  { value: "volume_asc", label: "Volume · Lowest" },
+  { value: "change_desc", label: "24h change · Best" },
+  { value: "change_asc", label: "24h change · Lowest" },
+  { value: "rank_asc", label: "Market rank · Best" },
+  { value: "name_asc", label: "Asset name · A–Z" },
+];
+
+function AnimatedSectionIcon({ Icon, size = 14, className = "" }) {
+  const { ref, triggerProps } = useIconHover({ trigger: "hover" });
+
+  return (
+    <span
+      className={`inline-flex shrink-0 ${className}`}
+      onMouseEnter={triggerProps.onMouseEnter}
+      onMouseLeave={triggerProps.onMouseLeave}
+      aria-hidden="true"
+    >
+      <Icon ref={ref} size={size} />
+    </span>
+  );
+}
+
+function AnimatedTrashIcon() {
+  const { ref, triggerProps } = useIconHover({ trigger: "hover" });
+
+  return (
+    <span
+      className="inline-flex"
+      onMouseEnter={triggerProps.onMouseEnter}
+      onMouseLeave={triggerProps.onMouseLeave}
+      onClick={() => ref.current?.startAnimation()}
+      aria-hidden="true"
+    >
+      <Trash2Icon ref={ref} size={16} />
+    </span>
+  );
+}
+
 
 function SavedAssetRow({ coin, onRemove }) {
   const change = Number(coin.price_change_percentage_24h);
@@ -114,7 +168,7 @@ function SavedAssetRow({ coin, onRemove }) {
           aria-label={`Remove ${coin.name} from saved coins`}
           title={`Remove ${coin.name}`}
         >
-          <Trash2 size={16} strokeWidth={1.7} />
+          <AnimatedTrashIcon />
         </button>
       </td>
     </motion.tr>
@@ -158,7 +212,7 @@ function SavedAssetCard({ coin, onRemove }) {
           aria-label={`Remove ${coin.name} from saved coins`}
           title={`Remove ${coin.name}`}
         >
-          <Trash2 size={16} strokeWidth={1.7} />
+          <AnimatedTrashIcon />
         </button>
       </div>
 
@@ -200,6 +254,7 @@ const SavedCoins = () => {
   const savedCoins = useSelector((state) => state.savedCoins);
   const { currency } = useSelector((state) => state.filters);
   const [showFeedback, setShowFeedback] = useState(null);
+  const [sortBy, setSortBy] = useState("saved_order");
 
   const savedIds = useMemo(
     () => savedCoins.map((coin) => coin.id).filter(Boolean),
@@ -246,6 +301,43 @@ const SavedCoins = () => {
     [savedCoins, marketCoinsById, currency]
   );
 
+  const sortedCoins = useMemo(() => {
+    const sorted = [...displayCoins];
+
+    const sortNumeric = (field, direction) => {
+      sorted.sort((a, b) => {
+        const aValue = Number(a[field]);
+        const bValue = Number(b[field]);
+        const aValid = a[field] !== null && a[field] !== undefined && a[field] !== "" && Number.isFinite(aValue);
+        const bValid = b[field] !== null && b[field] !== undefined && b[field] !== "" && Number.isFinite(bValue);
+
+        if (!aValid) return bValid ? 1 : 0;
+        if (!bValid) return -1;
+        return (aValue - bValue) * direction;
+      });
+    };
+
+    switch (sortBy) {
+      case "market_cap_desc": sortNumeric("market_cap", -1); break;
+      case "market_cap_asc": sortNumeric("market_cap", 1); break;
+      case "price_desc": sortNumeric("current_price", -1); break;
+      case "price_asc": sortNumeric("current_price", 1); break;
+      case "volume_desc": sortNumeric("total_volume", -1); break;
+      case "volume_asc": sortNumeric("total_volume", 1); break;
+      case "change_desc": sortNumeric("price_change_percentage_24h", -1); break;
+      case "change_asc": sortNumeric("price_change_percentage_24h", 1); break;
+      case "rank_asc": sortNumeric("market_cap_rank", 1); break;
+      case "name_asc":
+        sorted.sort((a, b) => String(a.name ?? "").localeCompare(String(b.name ?? "")));
+        break;
+      case "saved_order":
+      default:
+        break;
+    }
+
+    return sorted;
+  }, [displayCoins, sortBy]);
+
   const handleRemoveSavedCoin = (coin) => {
     dispatch(toggleSavedCoin(coin));
     setShowFeedback(coin.id);
@@ -274,7 +366,7 @@ const SavedCoins = () => {
       >
         <div className="min-w-0">
           <div className="mb-2 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.15em] text-[var(--accent)]">
-            <Bookmark size={14} strokeWidth={1.8} />
+            <AnimatedSectionIcon Icon={BookmarkIcon} size={14} />
             Your market watchlist
           </div>
           <h1 className="text-[25px] font-medium leading-tight tracking-[-0.04em] text-[var(--text-primary)] sm:text-[30px]">
@@ -285,16 +377,24 @@ const SavedCoins = () => {
           </p>
         </div>
 
-        <div className="flex w-full shrink-0 flex-wrap items-end justify-start gap-3 sm:w-auto sm:justify-end">
-          <div className="saved-currency-context flex min-h-11 items-center gap-2 rounded-md border px-3">
-            <span className="text-[10px] uppercase tracking-[0.1em] text-[var(--text-muted)]">Values in</span>
-            <span className="text-[12px] font-medium tabular-nums text-[var(--text-primary)]">{currency.toUpperCase()}</span>
-          </div>
+        <div className="saved-toolbar mt-1 grid w-full min-w-0 grid-cols-1 gap-3 rounded-lg border p-3 sm:grid-cols-2 sm:p-3.5 lg:grid-cols-[minmax(170px,1fr)_minmax(220px,1.25fr)_auto] lg:items-end">
+          <CustomSelect
+            label="Display currency"
+            value={currency}
+            options={currencyOptions}
+            onChange={(value) => dispatch(setCurrency(value))}
+          />
+          <CustomSelect
+            label="Sort watchlist"
+            value={sortBy}
+            options={sortOptions}
+            onChange={setSortBy}
+          />
           {savedIds.length > 0 && (
             <RefreshButton
               onClick={refetch}
               isLoading={isFetching}
-              className="saved-refresh"
+              className="saved-refresh w-full sm:col-span-2 lg:col-span-1 lg:w-auto"
             />
           )}
         </div>
@@ -302,13 +402,13 @@ const SavedCoins = () => {
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
-          <ChartNoAxesCombined size={15} className="shrink-0 text-[var(--text-muted)]" />
+          <AnimatedSectionIcon Icon={ChartNoAxesCombinedIcon} size={15} className="text-[var(--text-muted)]" />
           <h2 className="text-[13px] font-medium text-[var(--text-primary)]">Your watchlist</h2>
           <span className="saved-count-pill">{savedIds.length} {savedIds.length === 1 ? "asset" : "assets"}</span>
         </div>
         {savedIds.length > 0 && (
           <span className="text-[11px] text-[var(--text-muted)]">
-            Live market quotes · {currency.toUpperCase()}
+            Live market quotes · {currency.toUpperCase()} · {sortOptions.find((option) => option.value === sortBy)?.label ?? "Recently saved"}
           </span>
         )}
       </div>
@@ -366,7 +466,7 @@ const SavedCoins = () => {
                 </thead>
                 <tbody>
                   <AnimatePresence initial={false}>
-                    {displayCoins.map((coin) => (
+                    {sortedCoins.map((coin) => (
                       <SavedAssetRow key={coin.id} coin={coin} onRemove={handleRemoveSavedCoin} />
                     ))}
                   </AnimatePresence>
@@ -377,7 +477,7 @@ const SavedCoins = () => {
 
           <div className="grid min-w-0 grid-cols-1 gap-3 md:hidden">
             <AnimatePresence initial={false}>
-              {displayCoins.map((coin) => (
+              {sortedCoins.map((coin) => (
                 <SavedAssetCard key={coin.id} coin={coin} onRemove={handleRemoveSavedCoin} />
               ))}
             </AnimatePresence>
