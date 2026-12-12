@@ -2,9 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Crypto Tracker</title>
+    <meta name="theme-color" content="#171719" />
+    <meta name="application-name" content="CryptoTracker" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="A considered view of cryptocurrency markets, trends and saved assets." />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("crypto-tracker-theme");
+          const theme = saved === "light" || saved === "dark" ? saved : "dark";
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch {}
+      })();
+    </script>
+    <title>CryptoTracker — Market Overview</title>
   </head>
   <body>
     <div id="root"></div>

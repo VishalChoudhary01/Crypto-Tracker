@@ -1,172 +1,195 @@
-import React, { useState } from "react";
-import { NavLink } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { NavLink, useLocation } from "react-router";
 import { useDispatch } from "react-redux";
-import { FaCoins, FaFire, FaBookmark, FaBars, FaTimes } from "react-icons/fa";
+import { AnimatePresence, motion } from "motion/react";
+import { useIconHover } from "@animateicons/react";
+import {
+  BookmarkIcon,
+  ChartNoAxesCombinedIcon,
+  MenuIcon,
+  MoonIcon,
+  SunIcon,
+  TrendingUpIcon,
+  XIcon,
+} from "@animateicons/react/lucide";
 import Logo from "./Logo";
-import { setActiveSection } from '../features/filterSlice';
+import { setActiveSection } from "../features/filterSlice";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const links = [
+  { to: "/", label: "Markets", section: "all", Icon: ChartNoAxesCombinedIcon },
+  { to: "/trending", label: "Trending", section: "trending", Icon: TrendingUpIcon },
+  { to: "/savedcoins", label: "Watchlist", section: "saved", Icon: BookmarkIcon },
+];
+
+function AnimatedNavItem({ to, label, section, Icon, onSelect }) {
+  const location = useLocation();
+  const { ref, triggerProps } = useIconHover({ trigger: "hover" });
+  const isActive = to === "/" ? location.pathname === "/" : location.pathname === to;
+
+  useEffect(() => {
+    if (isActive) ref.current?.startAnimation();
+    else ref.current?.stopAnimation();
+  }, [isActive, ref]);
+
+  return (
+    <NavLink
+      to={to}
+      end={to === "/"}
+      onClick={() => onSelect(section)}
+      onMouseEnter={triggerProps.onMouseEnter}
+      onMouseLeave={triggerProps.onMouseLeave}
+      className={({ isActive: active }) =>
+        `header-nav-link inline-flex min-h-10 items-center gap-2.5 rounded-lg px-3.5 text-[12px] transition-colors ${active ? "is-active" : ""}`
+      }
+    >
+      <Icon ref={ref} size={16} strokeWidth={1.8} />
+      <span>{label}</span>
+      {isActive && <motion.span layoutId="header-nav-indicator" className="header-nav-indicator" transition={{ type: "spring", stiffness: 420, damping: 34 }} aria-hidden="true" />}
+    </NavLink>
+  );
+}
+
+function ThemeToggle({ theme, setTheme, compact = false }) {
+  const { ref, triggerProps } = useIconHover({ trigger: "hover" });
+  const firstRender = useRef(true);
+  const Icon = theme === "dark" ? MoonIcon : SunIcon;
+
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    ref.current?.startAnimation();
+  }, [theme, ref]);
+
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme((current) => current === "dark" ? "light" : "dark")}
+      onMouseEnter={triggerProps.onMouseEnter}
+      onMouseLeave={triggerProps.onMouseLeave}
+      className={`header-theme-toggle inline-flex items-center justify-center gap-2.5 rounded-lg border text-[var(--text-secondary)] transition-colors ${compact ? "h-10 w-10" : "h-10 px-3.5"}`}
+      aria-label={`Current theme: ${theme}. Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      title={`Current theme: ${theme}. Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+    >
+      <span className="header-theme-icon" aria-hidden="true"><Icon ref={ref} size={16} /></span>
+      {!compact && (
+        <span className="header-theme-label">{theme === "dark" ? "DARK" : "LIGHT"}</span>
+      )}
+    </button>
+  );
+}
+
+function MobileMenuToggle({ open, onClick }) {
+  const { ref, triggerProps } = useIconHover({ trigger: "hover" });
+  const firstRender = useRef(true);
+  const Icon = open ? XIcon : MenuIcon;
+
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    ref.current?.startAnimation();
+  }, [open, ref]);
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      onMouseEnter={triggerProps.onMouseEnter}
+      onMouseLeave={triggerProps.onMouseLeave}
+      className="header-mobile-toggle inline-flex h-10 w-10 items-center justify-center rounded-lg border transition-colors"
+      aria-label={open ? "Close navigation" : "Open navigation"}
+      aria-expanded={open}
+    >
+      <Icon ref={ref} size={19} />
+    </button>
+  );
+}
+
+const initialTheme = () => {
+  if (typeof window === "undefined") return "dark";
+  try {
+    const saved = window.localStorage.getItem("crypto-tracker-theme");
+    return saved === "light" || saved === "dark" ? saved : "dark";
+  } catch {
+    return "dark";
+  }
+};
+
+export default function Navbar() {
+  const [theme, setTheme] = useState(initialTheme);
+  const [open, setOpen] = useState(false);
   const dispatch = useDispatch();
 
-  const handleSectionChange = (section) => {
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.style.colorScheme = theme;
+    try {
+      window.localStorage.setItem("crypto-tracker-theme", theme);
+    } catch {
+      // Theme still works for the current session when storage is unavailable.
+    }
+  }, [theme]);
+
+  const choose = (section) => {
     dispatch(setActiveSection(section));
-    setIsOpen(false);
+    setOpen(false);
   };
 
   return (
-    <nav className="bg-gradient-to-r from-black to-stone-900 shadow-sm sticky top-0 w-full z-50">
-      <div className="mx-auto px-3 sm:px-4 lg:px-8">
-        <div className="flex items-center justify-between h-14">
-          {/* Logo */}
-          <Logo />
+    <header className="site-header sticky top-0 z-50 w-full border-b border-[var(--border-subtle)]">
+      <nav
+        className="mx-auto flex h-[68px] w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10"
+        aria-label="Main navigation"
+      >
+        <Logo variant="responsive" size="md" showTagline />
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:space-x-3">
-            <NavLink
-              to="/"
-              onClick={() => handleSectionChange('all')}
-              className={({ isActive }) =>
-                `px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-xs sm:text-sm font-medium flex items-center space-x-1.5 transition-all duration-200 ${
-                  isActive
-                    ? "bg-gradient-to-br from-emerald-600/70 to-cyan-500/80 text-white shadow-md"
-                    : "text-gray-300 hover:bg-gray-700/40 hover:text-white"
-                }`
-              }
-            >
-              <FaCoins className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              <span>Top Coins</span>
-            </NavLink>
-
-            <NavLink
-              to="/trending"
-              onClick={() => handleSectionChange('trending')}
-              className={({ isActive }) =>
-                `px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-xs sm:text-sm font-medium flex items-center space-x-1.5 transition-all duration-200 ${
-                  isActive
-                    ? "bg-gradient-to-br from-amber-600/60 to-red-500/80 text-white shadow-md"
-                    : "text-gray-300 hover:bg-gray-700/40 hover:text-white"
-                }`
-              }
-            >
-              <FaFire className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              <span>Trending</span>
-            </NavLink>
-
-            <NavLink
-              to="/savedcoins"
-              onClick={() => handleSectionChange('saved')}
-              className={({ isActive }) =>
-                `px-3 py-1.5 sm:px-4 sm:py-2 rounded-md text-xs sm:text-sm font-medium flex items-center space-x-1.5 transition-all duration-200 ${
-                  isActive
-                    ? "bg-gradient-to-br from-blue-600/60 to-teal-500/80 text-white shadow-md"
-                    : "text-gray-300 hover:bg-gray-700/40 hover:text-white"
-                }`
-              }
-            >
-              <FaBookmark className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              <span>Saved Coins</span>
-            </NavLink>
+        <div className="hidden items-center gap-5 md:flex">
+          <div className="header-navigation" aria-label="Primary navigation">
+            {links.map((link) => (
+              <AnimatedNavItem key={link.to} {...link} onSelect={choose} />
+            ))}
           </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="p-1.5 rounded-md bg-gray-800/40 hover:bg-gray-700/50 transition-all duration-200"
-              aria-label="Toggle menu"
-            >
-              {isOpen ? (
-                <FaTimes className="h-5 w-5 text-white" />
-              ) : (
-                <FaBars className="h-5 w-5 text-white" />
-              )}
-            </button>
-          </div>
+          <span className="header-control-divider" aria-hidden="true" />
+          <ThemeToggle theme={theme} setTheme={setTheme} />
         </div>
-      </div>
 
-      {/* Mobile  */}
-      <div className="md:hidden">
-        {/* Overlay */}
-        <div
-          className={`fixed inset-0 bg-black/20 backdrop-blur-sm transition-opacity duration-300 ${
-            isOpen ? "opacity-100 z-40" : "opacity-0 pointer-events-none -z-10"
-          }`}
-          onClick={() => setIsOpen(false)}
-        />
-
-        {/* Glassmorphism Sidebar */}
-        <div
-          className={`fixed right-0 top-0 h-full w-64 transform transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] ${
-            isOpen ? "translate-x-0" : "translate-x-full"
-          } z-50`}
-        >
-          <div className="h-full  bg-gradient-to-br from-teal-800/15 to-gray-950 backdrop-blur-2xl border-l border-teal-700/30 shadow-2xl">
-            {/* Sidebar Header */}
-            <div className="flex items-center justify-between px-6 h-14 border-b border-gray-700/30">
-              <Logo />
-              <button
-                onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-md hover:bg-gray-700/40 transition-colors"
-              >
-                <FaTimes className="h-5 w-5 text-gray-300" />
-              </button>
-            </div>
-
-            {/* Menu Items */}
-            <div className="p-4 space-y-2">
-              <NavLink
-                to="/"
-                onClick={() => handleSectionChange('all')}
-                className={({ isActive }) =>
-                  `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 ${
-                    isActive
-                      ? 'bg-gradient-to-r from-emerald-600/30 to-cyan-500/20 text-white shadow-inner border border-emerald-400/20'
-                      : 'text-gray-300 hover:bg-gray-800/40 hover:text-white'
-                  }`
-                }
-              >
-                <FaCoins className="h-5 w-5 text-emerald-400" />
-                <span className="text-sm font-medium">Top Coins</span>
-              </NavLink>
-
-              <NavLink
-                to="/trending"
-                onClick={() => handleSectionChange('trending')}
-                className={({ isActive }) =>
-                  `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 ${
-                    isActive
-                      ? 'bg-gradient-to-r from-amber-600/30 to-red-500/20 text-white shadow-inner border border-amber-400/20'
-                      : 'text-gray-300 hover:bg-gray-800/40 hover:text-white'
-                  }`
-                }
-              >
-
-                <FaFire className="h-5 w-5 text-red-500" />
-                <span className="text-sm font-medium">Trending</span>
-              </NavLink>
-
-              <NavLink
-                to="/savedcoins"
-                onClick={() => handleSectionChange('saved')}
-                className={({ isActive }) =>
-                  `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 ${
-                    isActive
-                      ? 'bg-gradient-to-r from-blue-600/30 to-teal-500/20 text-white shadow-inner border border-blue-400/20'
-                      : 'text-gray-300 hover:bg-gray-800/40 hover:text-white'
-                  }`
-                }
-              >
-                <FaBookmark className="h-5 w-5 text-blue-400" />
-                <span className="text-sm font-medium">Saved Coins</span>
-              </NavLink>
-            </div>
-          </div>
+        <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle theme={theme} setTheme={setTheme} compact />
+          <MobileMenuToggle open={open} onClick={() => setOpen((current) => !current)} />
         </div>
-      </div>
-    </nav>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Close navigation overlay"
+              className="fixed inset-0 z-40 bg-black/40 md:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setOpen(false)}
+            />
+            <motion.div
+              className="mobile-nav-panel absolute left-0 right-0 top-full z-50 border-b border-[var(--border-subtle)] p-3 shadow-xl md:hidden"
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+            >
+              <div className="mx-auto grid max-w-[1440px] gap-1 px-1">
+                {links.map((link) => (
+                  <AnimatedNavItem key={link.to} {...link} onSelect={choose} />
+                ))}
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </header>
   );
-};
-
-export default Navbar;
+}

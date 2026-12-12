@@ -1,0 +1,130 @@
+import {
+  forwardRef,
+  useCallback,
+  useImperativeHandle,
+  useRef,
+} from "react";
+import {
+  LazyMotion,
+  domMin,
+  m,
+  useAnimation,
+  useReducedMotion,
+} from "motion/react";
+
+const BookmarkCheckIcon = forwardRef(function BookmarkCheckIcon(
+  {
+    onMouseEnter,
+    onMouseLeave,
+    className = "",
+    size = 24,
+    duration = 1,
+    isAnimated = true,
+    color,
+    style,
+    ...props
+  },
+  ref
+) {
+  const controls = useAnimation();
+  const reduced = useReducedMotion();
+  const isControlled = useRef(false);
+
+  useImperativeHandle(ref, () => {
+    isControlled.current = true;
+
+    return {
+      startAnimation: () =>
+        reduced ? controls.start("normal") : controls.start("animate"),
+      stopAnimation: () => controls.start("normal"),
+    };
+  }, [controls, reduced]);
+
+  const handleEnter = useCallback((event) => {
+    if (!isAnimated || reduced) return;
+    if (!isControlled.current) controls.start("animate");
+    else onMouseEnter?.(event);
+  }, [controls, reduced, isAnimated, onMouseEnter]);
+
+  const handleLeave = useCallback((event) => {
+    if (!isControlled.current) controls.start("normal");
+    else onMouseLeave?.(event);
+  }, [controls, onMouseLeave]);
+
+  const bookmarkVariants = {
+    normal: { y: 0, scaleX: 1, scaleY: 1 },
+    animate: {
+      y: [0, -4, 0],
+      scaleY: [1, 1.1, 0.95, 1],
+      scaleX: [1, 0.97, 1.02, 1],
+      transition: { duration: 0.55 * duration, ease: "easeOut" },
+    },
+  };
+
+  const tickVariants = {
+    normal: { strokeDashoffset: 0, opacity: 1, scale: 1 },
+    animate: {
+      strokeDashoffset: [10, 0],
+      opacity: [0, 1],
+      scale: [0.8, 1.12, 1],
+      transition: {
+        strokeDashoffset: {
+          duration: 0.45 * duration,
+          ease: "easeOut",
+          delay: 0.15 * duration,
+        },
+        opacity: { duration: 0.25 * duration, delay: 0.15 * duration },
+        scale: {
+          duration: 0.45 * duration,
+          delay: 0.19 * duration,
+          times: [0, 0.6, 1],
+          ease: "easeInOut",
+        },
+      },
+    },
+  };
+
+  return (
+    <LazyMotion features={domMin} strict>
+      <m.div
+        className={`inline-flex items-center justify-center ${className}`}
+        onMouseEnter={handleEnter}
+        onMouseLeave={handleLeave}
+        {...props}
+        style={{ color, ...style }}
+      >
+        <m.svg
+          xmlns="http://www.w3.org/2000/svg"
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          animate={controls}
+          initial="normal"
+          variants={bookmarkVariants}
+        >
+          <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+          <m.path
+            d="m9 10 2 2 4-4"
+            strokeDasharray="10"
+            strokeDashoffset="0"
+            variants={tickVariants}
+            style={{
+              transformBox: "view-box",
+              originX: "12px",
+              originY: "10px",
+            }}
+          />
+        </m.svg>
+      </m.div>
+    </LazyMotion>
+  );
+});
+
+BookmarkCheckIcon.displayName = "BookmarkCheckIcon";
+
+export { BookmarkCheckIcon };

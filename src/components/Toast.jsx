@@ -1,56 +1,51 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { FaCheckCircle, FaTimesCircle } from 'react-icons/fa';
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { BookmarkX, Check, X } from "lucide-react";
 
-const Toast = ({ showFeedback, isSaved }) => {
-  const isSuccess = isSaved(showFeedback);
-  
+export default function Toast({ showFeedback, isSaved }) {
+  const reduceMotion = useReducedMotion();
+  const saved = Boolean(showFeedback && isSaved?.(showFeedback));
+
   return (
-    <AnimatePresence>
-    {showFeedback && (
-      <motion.div
-        initial={{ opacity: 0, y: 20, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.95 }}
-        transition={{ 
-          type: 'spring',
-          stiffness: 260,
-          damping: 20,
-          duration: 0.3
-        }}
-        className="fixed z-40 top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 "
-      >
-        <div className={`
-          relative flex items-center space-x-2 sm:space-x-3 p-3 md:top-8 top-11  sm:p-4 pr-4 sm:pr-6 
-          rounded-lg sm:rounded-xl md:w-[calc(100vw-10rem)]  max-w-[200px] sm:max-w-[190px]
-          ${isSuccess ? 'bg-green-900/40' : 'bg-red-900/40'}
-          border ${isSuccess ? 'border-green-800/80' : 'border-red-800/80'}
-          backdrop-blur-lg shadow-2xl ${isSuccess ? 'shadow-green-900/10' : 'shadow-red-900/10'}
-          text-xs sm:text-sm font-medium
-        `}>
-          <div className="shrink-0">
-            {isSuccess ? (
-              <FaCheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-400" />
-            ) : (
-              <FaTimesCircle className="w-4 h-4 sm:w-5 sm:h-5 text-red-400" />
+    <AnimatePresence initial={false}>
+      {showFeedback && (
+        <motion.div
+          key={String(showFeedback)}
+          className="market-toast-position"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 14, y: -5 }}
+          animate={{ opacity: 1, x: 0, y: 0 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 10, y: -4 }}
+          transition={{ duration: reduceMotion ? 0.12 : 0.2, ease: "easeOut" }}
+        >
+          <div className={`market-toast ${saved ? "is-success" : "is-removed"}`}>
+            <span className="market-toast-icon" aria-hidden="true">
+              {saved ? <Check size={16} strokeWidth={2.2} /> : <BookmarkX size={15} strokeWidth={1.8} />}
+            </span>
+            <span className="market-toast-copy">
+              <span className="market-toast-title">
+                {saved ? "Added to watchlist" : "Removed from watchlist"}
+              </span>
+              <span className="market-toast-description">
+                {saved ? "This asset is now in your saved coins." : "This asset is no longer saved."}
+              </span>
+            </span>
+            <span className="market-toast-dismiss-mark" aria-hidden="true">
+              <X size={13} />
+            </span>
+            {!reduceMotion && (
+              <motion.span
+                className={`market-toast-progress ${saved ? "is-success" : "is-removed"}`}
+                initial={{ scaleX: 1 }}
+                animate={{ scaleX: 0 }}
+                transition={{ duration: 1.1, ease: "linear" }}
+                aria-hidden="true"
+              />
             )}
           </div>
-          
-          <span className={`${isSuccess ? 'text-green-200 md:text-[0.9rem] text-[0.7rem]' : 'text-red-200 md:text-[0.9rem] text-[0.7rem]'}`}>
-            {isSuccess ? "Coin Saved!" : "Coin Removed!"}
-          </span>
-
-          <motion.div
-            initial={{ width: 0 }}
-            animate={{ width: '100%' }}
-            transition={{ duration: 1, ease: 'linear' }}
-            className={`absolute bottom-0 left-0 h-[2px] ${isSuccess ? 'bg-green-400/30' : 'bg-red-400/30'} rounded-full`}
-          />
-        </div>
-      </motion.div>
-    )}
-  </AnimatePresence>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
-};
-
-export default Toast;
+}
