@@ -26,19 +26,15 @@ const parseAmount = (value) => {
   return Number.isFinite(parsed) ? parsed : null;
 };
 
-const formatPrice = (value, currency) => {
+const formatPrice = (value) => {
   const amount = parseAmount(value);
   if (amount === null) return "—";
-  try {
-    return new Intl.NumberFormat(currency === "inr" ? "en-IN" : "en-US", {
-      style: "currency",
-      currency: currency.toUpperCase(),
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 6,
-    }).format(amount);
-  } catch {
-    return String(value);
-  }
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 6,
+  }).format(amount);
 };
 
 const BookmarkAction = ({ coin, saved, onToggle }) => {
@@ -219,9 +215,9 @@ const TrendingCoins = () => {
                 </div>
 
                 <div className="mb-4 border-b border-[var(--border-subtle)] pb-4">
-                  <p className="mb-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">Current price</p>
+                  <p className="mb-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">Current price · USD</p>
                   <p className="break-all text-[19px] font-medium leading-tight tracking-[-0.025em] tabular-nums text-[var(--text-primary)] sm:text-[21px]">
-                    {formatPrice(coin.data?.price, currency)}
+                    {formatPrice(coin.data?.price)}
                   </p>
                 </div>
 
