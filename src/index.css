@@ -1795,3 +1795,197 @@ html.lenis.lenis-smooth {
     transition: none !important;
   }
 }
+
+
+/* Frosted content surfaces keep typography and financial values clear over photography. */
+.page-intro-surface {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 84%, transparent);
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--surface-raised) 84%, transparent);
+  padding: clamp(15px, 2vw, 22px);
+  -webkit-backdrop-filter: blur(18px) saturate(122%);
+  backdrop-filter: blur(18px) saturate(122%);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, .09),
+    inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+
+.page-intro-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+.page-section-heading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--surface-raised) 78%, transparent);
+  padding: 9px 12px;
+  -webkit-backdrop-filter: blur(14px) saturate(118%);
+  backdrop-filter: blur(14px) saturate(118%);
+}
+
+:root[data-theme="dark"] .page-intro-surface {
+  background: color-mix(in srgb, #2A292D 86%, transparent);
+  border-color: rgba(242, 242, 242, .18);
+}
+
+:root[data-theme="light"] .page-intro-surface {
+  background: color-mix(in srgb, #FFFFFF 93%, transparent);
+  border-color: rgba(35, 34, 37, .14);
+  box-shadow:
+    0 12px 30px rgba(35, 34, 37, .075),
+    inset 0 1px 0 rgba(255, 255, 255, .88);
+}
+
+:root[data-theme="dark"] .page-section-heading {
+  background: color-mix(in srgb, #2A292D 84%, transparent);
+  border-color: rgba(242, 242, 242, .12);
+}
+
+:root[data-theme="light"] .page-section-heading {
+  background: color-mix(in srgb, #FFFFFF 92%, transparent);
+  border-color: rgba(35, 34, 37, .12);
+}
+
+/* Main financial data remains more opaque than the atmospheric background. */
+.market-toolbar,
+.saved-toolbar {
+  background: color-mix(in srgb, var(--surface-raised) 91%, transparent);
+  border-color: color-mix(in srgb, var(--border-strong) 90%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+}
+
+.market-table-shell,
+.saved-table-shell {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border-color: color-mix(in srgb, var(--border-strong) 88%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(118%);
+  backdrop-filter: blur(18px) saturate(118%);
+}
+
+.market-table thead,
+.saved-table thead {
+  background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
+}
+
+.trending-card {
+  background: color-mix(in srgb, var(--surface-raised) 90%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(122%);
+  backdrop-filter: blur(20px) saturate(122%);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, .075),
+    inset 0 1px 0 rgba(255, 255, 255, .08);
+}
+
+.trending-card:hover {
+  background: color-mix(in srgb, var(--surface-raised) 94%, transparent);
+}
+
+.trending-empty,
+.saved-mobile-card,
+.saved-empty-state {
+  background: color-mix(in srgb, var(--surface-raised) 93%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(118%);
+  backdrop-filter: blur(18px) saturate(118%);
+}
+
+.saved-data-notice,
+.saved-loading-notice {
+  background: color-mix(in srgb, var(--surface-raised) 94%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+:root[data-theme="dark"] .market-toolbar,
+:root[data-theme="dark"] .saved-toolbar {
+  background: color-mix(in srgb, #2A292D 90%, transparent);
+}
+
+:root[data-theme="light"] .market-toolbar,
+:root[data-theme="light"] .saved-toolbar {
+  background: color-mix(in srgb, #FFFFFF 95%, transparent);
+}
+
+:root[data-theme="dark"] .market-table-shell,
+:root[data-theme="dark"] .saved-table-shell {
+  background: color-mix(in srgb, #232225 94%, transparent);
+}
+
+:root[data-theme="light"] .market-table-shell,
+:root[data-theme="light"] .saved-table-shell {
+  background: color-mix(in srgb, #FFFFFF 97%, transparent);
+}
+
+:root[data-theme="dark"] .trending-card {
+  background: color-mix(in srgb, #2A292D 89%, transparent);
+}
+
+:root[data-theme="light"] .trending-card {
+  background: color-mix(in srgb, #FFFFFF 95%, transparent);
+  box-shadow:
+    0 10px 26px rgba(35, 34, 37, .065),
+    inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+
+:root[data-theme="light"] .trending-card:hover {
+  background: color-mix(in srgb, #FFFFFF 98%, transparent);
+}
+
+:root[data-theme="dark"] .trending-card:hover {
+  background: color-mix(in srgb, #2A292D 94%, transparent);
+}
+
+:root[data-theme="dark"] .trending-empty,
+:root[data-theme="dark"] .saved-mobile-card,
+:root[data-theme="dark"] .saved-empty-state {
+  background: color-mix(in srgb, #2A292D 91%, transparent);
+}
+
+:root[data-theme="light"] .trending-empty,
+:root[data-theme="light"] .saved-mobile-card,
+:root[data-theme="light"] .saved-empty-state {
+  background: color-mix(in srgb, #FFFFFF 96%, transparent);
+}
+
+@media (max-width: 640px) {
+  .page-intro-surface {
+    padding: 15px;
+    border-radius: 10px;
+    -webkit-backdrop-filter: blur(14px) saturate(118%);
+    backdrop-filter: blur(14px) saturate(118%);
+  }
+
+  .page-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 11px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .page-intro-surface,
+  .page-section-heading,
+  .market-toolbar,
+  .saved-toolbar,
+  .market-table-shell,
+  .saved-table-shell,
+  .trending-card,
+  .trending-empty,
+  .saved-mobile-card,
+  .saved-empty-state {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--surface-raised);
+  }
+}

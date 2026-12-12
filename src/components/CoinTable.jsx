@@ -104,7 +104,7 @@ const CoinTable = () => {
       <section className="market-page min-w-0">
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.32, ease: "easeOut" }}
-          className="market-heading mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          className="page-intro-surface market-heading mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             <div className="mb-2 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />Market overview
@@ -126,7 +126,7 @@ const CoinTable = () => {
           </div>
         </section>
 
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-0.5">
+        <div className="page-section-heading mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <Coins size={15} className="shrink-0 text-[var(--text-muted)]" />
             <h2 className="text-[13px] font-medium text-[var(--text-primary)]">Top cryptocurrencies</h2>

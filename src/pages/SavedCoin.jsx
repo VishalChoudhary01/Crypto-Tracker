@@ -362,7 +362,7 @@ const SavedCoins = () => {
         initial={{ opacity: 0, y: 7 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.26, ease: "easeOut" }}
-        className="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+        className="page-intro-surface mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
       >
         <div className="min-w-0">
           <div className="mb-2 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.15em] text-[var(--accent)]">
@@ -400,7 +400,7 @@ const SavedCoins = () => {
         </div>
       </motion.header>
 
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="page-section-heading mb-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <AnimatedSectionIcon Icon={ChartNoAxesCombinedIcon} size={15} className="text-[var(--text-muted)]" />
           <h2 className="text-[13px] font-medium text-[var(--text-primary)]">Your watchlist</h2>
