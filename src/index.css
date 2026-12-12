@@ -2800,3 +2800,46 @@ html.lenis.lenis-smooth {
     backdrop-filter: none;
   }
 }
+
+
+/* Saved and Trending filter/refresh panels share the same lighter glass finish. */
+.page-control-surface.saved-toolbar,
+.page-control-surface.trending-toolbar {
+  -webkit-backdrop-filter: blur(18px) saturate(128%);
+  backdrop-filter: blur(18px) saturate(128%);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, .045),
+    inset 0 1px 0 rgba(255, 255, 255, .10);
+}
+
+:root[data-theme="dark"] .page-control-surface.saved-toolbar,
+:root[data-theme="dark"] .page-control-surface.trending-toolbar {
+  background: rgba(42, 41, 45, .54);
+  border-color: rgba(242, 242, 242, .12);
+}
+
+:root[data-theme="light"] .page-control-surface.saved-toolbar,
+:root[data-theme="light"] .page-control-surface.trending-toolbar {
+  background: rgba(255, 255, 255, .56);
+  border-color: rgba(35, 34, 37, .10);
+  box-shadow:
+    0 8px 22px rgba(35, 34, 37, .04),
+    inset 0 1px 0 rgba(255, 255, 255, .72);
+}
+
+@media (max-width: 639px) {
+  .page-control-surface.saved-toolbar,
+  .page-control-surface.trending-toolbar {
+    -webkit-backdrop-filter: blur(15px) saturate(122%);
+    backdrop-filter: blur(15px) saturate(122%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .page-control-surface.saved-toolbar,
+  .page-control-surface.trending-toolbar {
+    background: var(--surface-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
