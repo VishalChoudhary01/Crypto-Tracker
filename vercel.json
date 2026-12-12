@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/trending",
+      "destination": "/"
+    },
+    {
+      "source": "/savedcoins",
+      "destination": "/"
+    }
+  ]
+}
