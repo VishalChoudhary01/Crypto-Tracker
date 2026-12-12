@@ -20,14 +20,12 @@ export default function CustomSelect({
 
   useEffect(() => {
     if (!isOpen) return undefined;
-
     const handlePointerDown = (event) => {
       if (!rootRef.current?.contains(event.target)) setIsOpen(false);
     };
     const handleEscape = (event) => {
       if (event.key === "Escape") setIsOpen(false);
     };
-
     document.addEventListener("pointerdown", handlePointerDown);
     document.addEventListener("keydown", handleEscape);
     return () => {
@@ -79,7 +77,7 @@ export default function CustomSelect({
       <button
         type="button"
         id={`${id}-trigger`}
-        className={`custom-select-trigger group flex min-h-11 w-full min-w-0 items-center justify-between gap-3 rounded-md border px-3 text-left text-[13px] transition-colors focus-visible:outline-none ${triggerClassName}`}
+        className={`custom-select-trigger group flex min-h-11 w-full min-w-0 items-center justify-between gap-3 rounded-md border px-3 text-left text-[13px] transition-colors ${triggerClassName}`}
         aria-label={label ? undefined : "Select an option"}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -109,10 +107,10 @@ export default function CustomSelect({
             id={`${id}-listbox`}
             role="listbox"
             aria-labelledby={`${id}-trigger`}
-            className="custom-select-menu absolute left-0 right-0 top-[calc(100%+7px)] z-[45] max-h-72 overflow-y-auto rounded-md border p-1.5 shadow-xl"
-            initial={{ opacity: 0, y: -4, scale: 0.99 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -3, scale: 0.99 }}
+            className="custom-select-menu absolute left-0 right-0 top-[calc(100%+7px)] z-[45] max-h-72 overflow-y-auto rounded-md border shadow-xl"
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -3 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
           >
             {options.map((option, index) => {
@@ -125,7 +123,7 @@ export default function CustomSelect({
                   type="button"
                   role="option"
                   aria-selected={isSelected}
-                  className={`custom-select-option flex min-h-10 w-full items-center justify-between gap-3 rounded-[4px] px-2.5 text-left text-[13px] transition-colors ${isActive ? "custom-select-option-active" : ""} ${isSelected ? "font-medium" : "font-normal"}`}
+                  className={`custom-select-option flex min-h-10 w-full items-center justify-between gap-3 px-3.5 text-left text-[13px] transition-colors ${index > 0 ? "border-t border-[var(--border-subtle)]" : ""} ${isSelected ? "is-selected font-medium" : "font-normal"} ${isActive ? "is-active" : ""}`}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => chooseOption(option)}
                 >
