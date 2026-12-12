@@ -362,9 +362,9 @@ const SavedCoins = () => {
         initial={{ opacity: 0, y: 7 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.26, ease: "easeOut" }}
-        className="page-intro-surface mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+        className="page-intro-layout mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
       >
-        <div className="min-w-0">
+        <div className="min-w-0 page-intro-copy">
           <div className="mb-2 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.15em] text-[var(--accent)]">
             <AnimatedSectionIcon Icon={BookmarkIcon} size={14} />
             Your market watchlist

@@ -2064,3 +2064,135 @@ html.lenis.lenis-smooth {
     backdrop-filter: blur(13px) saturate(114%);
   }
 }
+
+
+/* Apply the header gradient only to the actual heading copy, never the full row. */
+.page-intro-layout {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.page-intro-copy {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 76%, transparent);
+  border-radius: var(--radius-panel);
+  background:
+    linear-gradient(
+      112deg,
+      rgba(42, 41, 45, .86) 0%,
+      rgba(35, 34, 37, .78) 58%,
+      rgba(27, 54, 51, .72) 100%
+    );
+  padding: 14px 19px 15px;
+  -webkit-backdrop-filter: blur(14px) saturate(122%);
+  backdrop-filter: blur(14px) saturate(122%);
+  box-shadow:
+    0 9px 24px rgba(0, 0, 0, .08),
+    inset 0 1px 0 rgba(255, 255, 255, .09);
+}
+
+:root[data-theme="light"] .page-intro-copy {
+  border-color: rgba(35, 34, 37, .12);
+  background:
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, .88) 0%,
+      rgba(248, 250, 250, .78) 58%,
+      rgba(224, 241, 237, .70) 100%
+    );
+  box-shadow:
+    0 9px 22px rgba(35, 34, 37, .06),
+    inset 0 1px 0 rgba(255, 255, 255, .78);
+}
+
+/* Header rows, section labels and unused gaps reveal the page photography. */
+.page-section-heading {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 2px;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Saved filters sit beside the title as controls, not inside a second glass card. */
+.saved-toolbar {
+  width: auto;
+  flex: 0 1 auto;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Leave a restrained frosted layer only where content needs separation. */
+.market-toolbar {
+  background: color-mix(in srgb, var(--surface-raised) 83%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(116%);
+  backdrop-filter: blur(12px) saturate(116%);
+}
+
+.trending-card {
+  background: color-mix(in srgb, var(--surface-raised) 86%, transparent);
+  -webkit-backdrop-filter: blur(17px) saturate(120%);
+  backdrop-filter: blur(17px) saturate(120%);
+}
+
+:root[data-theme="dark"] .trending-card {
+  background: rgba(42, 41, 45, .84);
+}
+
+:root[data-theme="light"] .trending-card {
+  background: rgba(255, 255, 255, .88);
+}
+
+.trending-empty,
+.saved-empty-state,
+.market-table-shell.is-empty {
+  background: rgba(42, 41, 45, .34);
+  -webkit-backdrop-filter: blur(7px) saturate(110%);
+  backdrop-filter: blur(7px) saturate(110%);
+}
+
+:root[data-theme="light"] .trending-empty,
+:root[data-theme="light"] .saved-empty-state,
+:root[data-theme="light"] .market-table-shell.is-empty {
+  background: rgba(255, 255, 255, .40);
+}
+
+@media (max-width: 639px) {
+  .page-intro-copy {
+    width: 100%;
+    padding: 13px 14px;
+    -webkit-backdrop-filter: blur(12px) saturate(116%);
+    backdrop-filter: blur(12px) saturate(116%);
+  }
+
+  .saved-toolbar {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .page-intro-copy {
+    background: var(--surface-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
