@@ -1543,3 +1543,255 @@ html.lenis.lenis-smooth {
     animation: none;
   }
 }
+
+
+/* Route-specific Unsplash backdrops: visible photography with theme-aware fades. */
+.app-background-root {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--canvas);
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+.app-main {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  background: transparent;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.app-page-backdrop {
+  position: absolute;
+  z-index: 0;
+  top: 68px;
+  right: 0;
+  left: 0;
+  height: clamp(620px, 78vh, 880px);
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--canvas);
+}
+
+.app-page-backdrop picture,
+.app-page-backdrop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.app-page-backdrop img {
+  object-fit: cover;
+  opacity: .98;
+  filter: saturate(.86) contrast(1.04);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 42%,
+    rgba(0, 0, 0, .82) 58%,
+    rgba(0, 0, 0, .28) 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 42%,
+    rgba(0, 0, 0, .82) 58%,
+    rgba(0, 0, 0, .28) 82%,
+    transparent 100%
+  );
+}
+
+.app-page-backdrop::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .app-page-backdrop img {
+  filter: brightness(.82) saturate(.86) contrast(1.08);
+}
+
+:root[data-theme="dark"] .app-page-backdrop::after {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(23, 23, 25, .06) 0%,
+      rgba(23, 23, 25, .16) 28%,
+      rgba(23, 23, 25, .52) 58%,
+      rgba(23, 23, 25, .88) 82%,
+      var(--canvas) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(23, 23, 25, .16) 0%,
+      transparent 32%,
+      transparent 72%,
+      rgba(23, 23, 25, .18) 100%
+    );
+}
+
+:root[data-theme="light"] .app-page-backdrop img {
+  filter: brightness(1.04) saturate(.72) contrast(.96);
+}
+
+:root[data-theme="light"] .app-page-backdrop::after {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(246, 247, 248, .04) 0%,
+      rgba(246, 247, 248, .14) 28%,
+      rgba(246, 247, 248, .46) 58%,
+      rgba(246, 247, 248, .84) 82%,
+      var(--canvas) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(246, 247, 248, .10) 0%,
+      transparent 34%,
+      transparent 72%,
+      rgba(246, 247, 248, .12) 100%
+    );
+}
+
+.app-page-backdrop--top img {
+  object-position: 50% 46%;
+}
+
+.app-page-backdrop--trending img {
+  object-position: 50% 42%;
+}
+
+.app-page-backdrop--saved img {
+  object-position: 50% 48%;
+}
+
+/* Let the photography register through the page surfaces without muting data. */
+.market-toolbar {
+  background: color-mix(in srgb, var(--surface-raised) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.market-table-shell {
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.market-table thead {
+  background: color-mix(in srgb, var(--surface-raised) 90%, transparent);
+}
+
+.trending-empty {
+  background: color-mix(in srgb, var(--surface-raised) 86%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.saved-table-shell,
+.saved-mobile-card,
+.saved-empty-state {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface-raised) 84%, transparent),
+    color-mix(in srgb, var(--surface) 90%, transparent)
+  );
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.saved-toolbar {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface-raised) 84%, transparent),
+    color-mix(in srgb, var(--surface) 90%, transparent)
+  );
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.saved-table thead {
+  background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
+}
+
+@media (max-width: 1024px) {
+  .app-page-backdrop {
+    height: clamp(590px, 74vh, 760px);
+  }
+
+  .app-page-backdrop--top img {
+    object-position: 52% 45%;
+  }
+
+  .app-page-backdrop--trending img {
+    object-position: 52% 42%;
+  }
+
+  .app-page-backdrop--saved img {
+    object-position: 50% 46%;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-page-backdrop {
+    top: 64px;
+    height: 610px;
+  }
+
+  .app-page-backdrop img {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 38%,
+      rgba(0, 0, 0, .74) 61%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      #000 0%,
+      #000 38%,
+      rgba(0, 0, 0, .74) 61%,
+      transparent 100%
+    );
+  }
+
+  .app-page-backdrop--top img {
+    object-position: 54% 44%;
+  }
+
+  .app-page-backdrop--trending img {
+    object-position: 54% 42%;
+  }
+
+  .app-page-backdrop--saved img {
+    object-position: 50% 46%;
+  }
+
+  .market-toolbar,
+  .market-table-shell,
+  .saved-toolbar,
+  .saved-mobile-card {
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-page-backdrop,
+  .app-page-backdrop::after {
+    transition: none !important;
+  }
+}
