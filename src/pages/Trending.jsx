@@ -157,9 +157,6 @@ const TrendingCoins = () => {
           <h1 className="text-[25px] font-medium leading-tight tracking-[-0.04em] text-[var(--text-primary)] sm:text-[30px]">
             Trending coins
           </h1>
-          <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-[var(--text-secondary)]">
-            Explore the cryptocurrencies gaining attention across the market.
-          </p>
         </div>
 
         <div className="flex w-full min-w-0 flex-col items-start gap-3 sm:w-auto sm:flex-row sm:items-end">

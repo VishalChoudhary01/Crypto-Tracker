@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { motion } from "motion/react";
 import { useIconHover } from "@animateicons/react";
-import { ArrowDownRight, ArrowUpRight, Coins, Database } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Coins } from "lucide-react";
 import { BookmarkIcon } from "@animateicons/react/lucide";
 import { BookmarkCheckIcon } from "./icons/BookmarkCheckIcon";
 import { useGetAllCoinsQuery } from "../services/api";
@@ -110,10 +110,6 @@ const CoinTable = () => {
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />Market overview
             </div>
             <h1 className="text-[25px] font-medium leading-tight tracking-[-0.045em] text-[var(--text-primary)] sm:text-[30px]">Cryptocurrency markets</h1>
-            <p className="mt-1.5 text-[13px] text-[var(--text-secondary)]">Track prices, compare market activity and follow digital assets.</p>
-          </div>
-          <div className="flex shrink-0 items-center gap-2 text-[11px] text-[var(--text-muted)]">
-            <Database size={14} className="text-[var(--accent)]" /><span>Market data by CoinGecko</span>
           </div>
         </motion.div>
 
@@ -135,7 +131,7 @@ const CoinTable = () => {
           <RefreshButton onClick={refetch} isLoading={allFetching} className="market-refresh" />
         </div>
 
-        <div className="market-table-shell overflow-hidden rounded-lg border">
+        <div className={`market-table-shell overflow-hidden rounded-lg border ${isError || coins.length === 0 ? "is-empty" : ""}`}>
           <div data-lenis-prevent className="market-table-scroll themed-scrollbar overflow-x-auto">
             <table className="market-table w-full min-w-[780px] border-collapse text-left">
               <thead><tr>

@@ -372,9 +372,6 @@ const SavedCoins = () => {
           <h1 className="text-[25px] font-medium leading-tight tracking-[-0.04em] text-[var(--text-primary)] sm:text-[30px]">
             Saved coins
           </h1>
-          <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-[var(--text-secondary)]">
-            Keep your selected assets close and follow their latest market performance.
-          </p>
         </div>
 
         <div className="saved-toolbar mt-1 grid w-full min-w-0 grid-cols-1 gap-3 rounded-lg border p-3 sm:grid-cols-2 sm:p-3.5 lg:grid-cols-[minmax(170px,1fr)_minmax(220px,1.25fr)_auto] lg:items-end">
