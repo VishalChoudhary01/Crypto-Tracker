@@ -55,3 +55,37 @@ button,input,select,textarea { font:inherit; } button { cursor:pointer; } button
   .market-table td { padding:12px 13px; }
   .market-table-footer { align-items:flex-start; }
 }
+
+
+/* Simplified select menu and single-edge input focus treatment */
+.custom-select-menu {
+  padding: 3px 0;
+}
+.custom-select-option {
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+}
+.custom-select-option:hover,
+.custom-select-option.is-active {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+.custom-select-option.is-selected {
+  color: var(--text-primary);
+}
+.custom-select-trigger:focus,
+.custom-select-trigger:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.search-field-focused {
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.search-field input:focus,
+.search-field input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
