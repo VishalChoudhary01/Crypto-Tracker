@@ -1464,3 +1464,12 @@ Animated icons from `@animateicons/react` must receive a ref from `useIconHover`
 - Cards use a responsive 1/2/3/4-column grid, restrained borders, consistent radius and non-stretching action controls.
 - Bookmark animation is attached to the full button and replays when saved state changes.
 - Currency selection remains connected to the global Redux currency state. Note: the current `/search/trending` response supplies preformatted USD price and market-cap strings; this page does not perform fiat conversion for trending data. Price display uses the selected currency formatter as the existing UI did, while market-cap text is retained exactly as supplied by CoinGecko to avoid inventing a conversion.
+
+
+## Shared controls and Trending card refinement — December 2026
+
+- The active navigation tab, search field, custom dropdown trigger, theme control and refresh action now share the same theme-aware control surface, border, radius and focus treatment. Active/focused states use one accent border without an additional outline or glow.
+- The Top Coins and Trending pages share one refresh button component. Its AnimateIcons Lucide refresh icon animates on hover and click; the icon wrapper rotates while the data request is in progress. Loading is communicated through both the disabled state and the button label.
+- Trending cards use restrained translucent surfaces, a soft theme-aware accent wash and low-intensity backdrop blur. Their identity, rank, price, 24-hour movement and supporting market metrics follow a consistent hierarchy. The card uses one structural surface rather than nested statistic boxes.
+- Light and dark mode use the same component recipes and semantic tokens, with different neutral surface and accent values. The selected and focused control states remain visually related across themes.
+- Existing CoinGecko query, Redux currency state, bookmark synchronization, and data fields are unchanged.

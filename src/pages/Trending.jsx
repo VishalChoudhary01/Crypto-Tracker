@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { motion } from "motion/react";
 import { useIconHover } from "@animateicons/react";
-import { ArrowDownRight, ArrowUpRight, Flame, RefreshCw, TrendingUp } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Flame, TrendingUp } from "lucide-react";
 import { BookmarkIcon } from "@animateicons/react/lucide";
 import { setCurrency } from "../features/filterSlice";
 import { toggleSavedCoin } from "../features/savedCoinsSlice";
@@ -10,6 +10,7 @@ import { useGetTrendingCoinsQuery } from "../services/api";
 import CustomSelect from "../components/CustomSelect";
 import Toast from "../components/Toast";
 import Loader from "../components/Loader";
+import RefreshButton from "../components/RefreshButton";
 
 const currencyOptions = [
   { value: "inr", label: "INR · Indian Rupee" },
@@ -130,7 +131,7 @@ const TrendingCoins = () => {
           </p>
         </div>
 
-        <div className="flex w-full min-w-0 flex-col gap-3 sm:w-auto sm:flex-row sm:items-end">
+        <div className="flex w-full min-w-0 flex-col items-start gap-3 sm:w-auto sm:flex-row sm:items-end">
           <div className="min-w-0 sm:w-[190px]">
             <CustomSelect
               label="Display currency"
@@ -139,15 +140,7 @@ const TrendingCoins = () => {
               onChange={(value) => dispatch(setCurrency(value))}
             />
           </div>
-          <button
-            type="button"
-            onClick={() => refetch()}
-            disabled={isFetching}
-            className="trending-refresh inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md border px-3.5 text-[12px] font-medium transition-colors disabled:cursor-wait disabled:opacity-60"
-          >
-            <RefreshCw size={14} className={isFetching ? "animate-spin" : ""} />
-            Refresh
-          </button>
+          <RefreshButton onClick={refetch} isLoading={isFetching} className="trending-refresh self-start sm:self-auto" />
         </div>
       </motion.header>
 
@@ -191,57 +184,63 @@ const TrendingCoins = () => {
                 initial={{ opacity: 0, y: 9 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.22, delay: Math.min(index * 0.025, 0.2) }}
-                className="trending-card group min-w-0 rounded-lg border p-4 sm:p-[18px]"
+                className="trending-card group relative isolate min-w-0 overflow-hidden rounded-lg border p-4 sm:p-[18px]"
               >
-                <div className="mb-5 flex min-w-0 items-start justify-between gap-3">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="relative shrink-0">
-                      <img
-                        src={coin.large || coin.thumb}
-                        alt=""
-                        loading="lazy"
-                        className="h-11 w-11 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] object-contain p-1"
-                      />
-                      <span className="absolute -bottom-1 -right-1 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-1 py-0.5 text-[9px] font-medium tabular-nums text-[var(--text-muted)]">
+                <div className="trending-card-content">
+                  <div className="trending-card-header mb-6 flex min-w-0 items-center justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <div className="trending-asset-icon shrink-0">
+                        <img
+                          src={coin.large || coin.thumb}
+                          alt=""
+                          loading="lazy"
+                          className="h-full w-full rounded-full bg-[var(--surface-raised)] object-contain p-1.5"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="truncate text-[14px] font-medium tracking-[-0.015em] text-[var(--text-primary)]">{coin.name}</h3>
+                        <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.13em] text-[var(--text-muted)]">{coin.symbol}</p>
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="trending-rank" aria-label={`Market cap rank ${coin.market_cap_rank ?? "unranked"}`}>
                         #{coin.market_cap_rank ?? "—"}
                       </span>
+                      <BookmarkAction coin={coin} saved={saved} onToggle={handleSaveCoin} />
+                    </div>
+                  </div>
+
+                  <div className="trending-price-row mb-5 flex min-w-0 items-end justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="trending-meta-label mb-1.5">Market price <span>· USD</span></p>
+                      <p className="trending-price-value truncate tabular-nums text-[var(--text-primary)]">
+                        {formatPrice(coin.data?.price)}
+                      </p>
+                    </div>
+                    <div className={`trending-change shrink-0 ${positive ? "is-positive" : "is-negative"}`}>
+                      {positive ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
+                      <span className="tabular-nums">{Math.abs(change).toFixed(2)}%</span>
+                      <span className="trending-change-period">24h</span>
+                    </div>
+                  </div>
+
+                  <div className="trending-card-divider" />
+
+                  <dl className="trending-metrics grid grid-cols-2 gap-4 pt-4">
+                    <div className="min-w-0">
+                      <dt className="trending-meta-label mb-1.5">Market cap</dt>
+                      <dd className="truncate text-[12px] font-medium tabular-nums text-[var(--text-primary)]" title={coin.data?.market_cap || undefined}>
+                        {coin.data?.market_cap || "—"}
+                      </dd>
                     </div>
                     <div className="min-w-0">
-                      <h3 className="truncate text-[14px] font-medium text-[var(--text-primary)]">{coin.name}</h3>
-                      <p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">{coin.symbol}</p>
+                      <dt className="trending-meta-label mb-1.5">BTC price</dt>
+                      <dd className="truncate font-mono text-[11px] tabular-nums text-[var(--text-secondary)]" title={coin.price_btc ? String(coin.price_btc) + " BTC" : undefined}>
+                        {Number.isFinite(Number(coin.price_btc)) ? Number(coin.price_btc).toFixed(6) : "—"} <span className="text-[10px] text-[var(--text-muted)]">BTC</span>
+                      </dd>
                     </div>
-                  </div>
-                  <BookmarkAction coin={coin} saved={saved} onToggle={handleSaveCoin} />
+                  </dl>
                 </div>
-
-                <div className="mb-4 border-b border-[var(--border-subtle)] pb-4">
-                  <p className="mb-1 text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">Current price · USD</p>
-                  <p className="break-all text-[19px] font-medium leading-tight tracking-[-0.025em] tabular-nums text-[var(--text-primary)] sm:text-[21px]">
-                    {formatPrice(coin.data?.price)}
-                  </p>
-                </div>
-
-                <dl className="grid grid-cols-2 gap-x-3 gap-y-4">
-                  <div className="min-w-0">
-                    <dt className="mb-1 text-[10px] text-[var(--text-muted)]">24h change</dt>
-                    <dd className={`inline-flex items-center gap-1 text-[12px] font-medium tabular-nums ${positive ? "market-positive" : "market-negative"}`}>
-                      {positive ? <ArrowUpRight size={14} /> : <ArrowDownRight size={14} />}
-                      {Math.abs(change).toFixed(2)}%
-                    </dd>
-                  </div>
-                  <div className="min-w-0">
-                    <dt className="mb-1 text-[10px] text-[var(--text-muted)]">Market cap</dt>
-                    <dd className="truncate text-[12px] font-medium tabular-nums text-[var(--text-primary)]" title={coin.data?.market_cap || undefined}>
-                      {coin.data?.market_cap || "—"}
-                    </dd>
-                  </div>
-                  <div className="col-span-2 min-w-0">
-                    <dt className="mb-1 text-[10px] text-[var(--text-muted)]">BTC price</dt>
-                    <dd className="truncate font-mono text-[11px] tabular-nums text-[var(--text-secondary)]">
-                      {Number.isFinite(Number(coin.price_btc)) ? Number(coin.price_btc).toFixed(6) : "—"} BTC
-                    </dd>
-                  </div>
-                </dl>
               </motion.article>
             );
           })}

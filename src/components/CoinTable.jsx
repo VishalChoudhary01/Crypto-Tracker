@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { motion } from "motion/react";
 import { useIconHover } from "@animateicons/react";
-import { ArrowDownRight, ArrowUpRight, Coins, Database, RefreshCw } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Coins, Database } from "lucide-react";
 import { BookmarkIcon } from "@animateicons/react/lucide";
 import { useGetAllCoinsQuery } from "../services/api";
 import { setCurrency, setSortBy, setPage, setPerPage, setSelectedCoinId } from "../features/filterSlice";
@@ -11,6 +11,7 @@ import Toast from "./Toast";
 import Loader from "./Loader";
 import SearchBar from "./Searchbar";
 import CustomSelect from "./CustomSelect";
+import RefreshButton from "./RefreshButton";
 
 const currencyOptions = [
   { value: "inr", label: "INR · Indian Rupee" },
@@ -121,10 +122,7 @@ const CoinTable = () => {
             <h2 className="text-[13px] font-medium text-[var(--text-primary)]">Top cryptocurrencies</h2>
             <span className="rounded-[4px] border border-[var(--border-subtle)] px-1.5 py-0.5 text-[10px] tabular-nums text-[var(--text-muted)]">{coins.length} assets</span>
           </div>
-          <button type="button" onClick={() => refetch()} disabled={allFetching}
-            className="market-refresh inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-md px-2.5 text-[11px] font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] disabled:opacity-50">
-            <RefreshCw size={13} className={allFetching ? "animate-spin" : ""} />Refresh
-          </button>
+          <RefreshButton onClick={refetch} isLoading={allFetching} className="market-refresh" />
         </div>
 
         <div className="market-table-shell overflow-hidden rounded-lg border">
