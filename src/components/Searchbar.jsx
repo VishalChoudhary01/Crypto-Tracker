@@ -1,126 +1,197 @@
-import React, { useState, useEffect } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useDebounce } from 'use-debounce';
+import { useDebounce } from "use-debounce";
+import { AnimatePresence, motion } from "motion/react";
+import { ArrowUpRight, LoaderCircle, Search, SearchX, X } from "lucide-react";
 import { setSearchQuery, setSelectedCoinId } from "../features/filterSlice";
 import { useGetSearchCoinsQuery } from "../services/api";
 
-const SearchBar = () => {
+export default function SearchBar({ onCoinSelect }) {
   const dispatch = useDispatch();
-  const [localSearch, setLocalSearch] = useState('');
+  const listboxId = useId();
+  const wrapperRef = useRef(null);
+  const optionRefs = useRef([]);
+  const inputRef = useRef(null);
+  const [localSearch, setLocalSearch] = useState("");
   const [debouncedSearch] = useDebounce(localSearch, 300);
   const [isFocused, setIsFocused] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const { selectedCoinId } = useSelector((state) => state.filters);
-  
-  const { data: searchResults = [], isFetching: isSearching } = 
-    useGetSearchCoinsQuery(debouncedSearch, { skip: !debouncedSearch });
+
+  const { data: searchResults = [], isFetching: isSearching, isError } =
+    useGetSearchCoinsQuery(debouncedSearch.trim(), { skip: !debouncedSearch.trim() });
+
+  const suggestions = useMemo(() => searchResults.slice(0, 8), [searchResults]);
+  const hasQuery = localSearch.trim().length > 0;
+  const isDebouncing = localSearch.trim() !== debouncedSearch.trim();
+  const showSuggestions = isFocused && hasQuery;
 
   useEffect(() => {
-    dispatch(setSearchQuery(debouncedSearch));
+    dispatch(setSearchQuery(debouncedSearch.trim()));
   }, [debouncedSearch, dispatch]);
 
-  const handleSearchChange = (e) => {
-    setLocalSearch(e.target.value);
-    if (!e.target.value) clearSearch();
-  };
+  useEffect(() => {
+    setActiveIndex(0);
+    optionRefs.current = [];
+  }, [debouncedSearch]);
 
-  const handleSuggestionClick = (coin) => {
-    dispatch(setSelectedCoinId(coin.id));
-    setLocalSearch(coin.name);
-    setIsFocused(false);
-  };
+  useEffect(() => {
+    if (!showSuggestions) return undefined;
+    const handlePointerDown = (event) => {
+      if (!wrapperRef.current?.contains(event.target)) setIsFocused(false);
+    };
+    document.addEventListener("pointerdown", handlePointerDown);
+    return () => document.removeEventListener("pointerdown", handlePointerDown);
+  }, [showSuggestions]);
+
+  useEffect(() => {
+    optionRefs.current[activeIndex]?.scrollIntoView?.({ block: "nearest" });
+  }, [activeIndex]);
 
   const clearSearch = () => {
-    setLocalSearch('');
+    setLocalSearch("");
+    setActiveIndex(0);
     dispatch(setSelectedCoinId(null));
-    dispatch(setSearchQuery(''));
+    dispatch(setSearchQuery(""));
+    inputRef.current?.focus();
+  };
+
+  const selectCoin = (coin) => {
+    setLocalSearch(coin.name);
+    setIsFocused(false);
+    dispatch(setSelectedCoinId(coin.id));
+    onCoinSelect?.(coin);
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape") {
+      setIsFocused(false);
+      return;
+    }
+    if (!showSuggestions || !suggestions.length) return;
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActiveIndex((index) => (index + 1) % suggestions.length);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActiveIndex((index) => (index - 1 + suggestions.length) % suggestions.length);
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      selectCoin(suggestions[activeIndex] ?? suggestions[0]);
+    }
   };
 
   return (
-    <div className="relative w-full max-w-2xl mx-auto">
-      <div className="relative">
+    <div ref={wrapperRef} className="relative w-full min-w-0">
+      <label className="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]" htmlFor={`${listboxId}-input`}>
+        Search market
+      </label>
+      <div className={`search-field relative flex min-h-11 items-center rounded-md border transition-colors ${isFocused ? "search-field-focused" : ""}`}>
+        <Search size={17} className="pointer-events-none absolute left-3.5 shrink-0 text-[var(--text-muted)]" strokeWidth={1.8} aria-hidden="true" />
         <input
-          type="text"
-          placeholder="Search coins..."
+          ref={inputRef}
+          id={`${listboxId}-input`}
+          type="search"
+          role="combobox"
+          autoComplete="off"
+          spellCheck="false"
+          placeholder="Search by coin name or ticker"
           value={localSearch}
-          onChange={handleSearchChange}
+          onChange={(event) => setLocalSearch(event.target.value)}
           onFocus={() => setIsFocused(true)}
-          onBlur={() => setTimeout(() => setIsFocused(false), 200)}
-          className="w-full px-4 py-2 text-base rounded-full bg-red-100/10 border border-red-200/20 
-                    text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 
-                    backdrop-blur-sm transition-all duration-200 pl-12 pr-12"
+          onKeyDown={handleKeyDown}
+          aria-autocomplete="list"
+          aria-expanded={showSuggestions}
+          aria-controls={listboxId}
+          aria-activedescendant={showSuggestions && suggestions[activeIndex] ? `${listboxId}-option-${activeIndex}` : undefined}
+          aria-busy={isSearching || isDebouncing}
+          className="h-11 w-full min-w-0 rounded-md bg-transparent pl-10 pr-10 text-[13px] text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
         />
-        
-        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-          <svg className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
-                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-
-        {(localSearch || selectedCoinId) && (
-          <button 
-            onClick={clearSearch}
-            className="absolute inset-y-0 right-0 pr-4 flex items-center hover:text-gray-300 transition-colors"
-          >
-            <svg className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} 
-                    d="M6 18L18 6M6 6l12 12" />
-            </svg>
+        {(hasQuery || selectedCoinId) && (
+          <button type="button" onClick={clearSearch} aria-label="Clear search"
+            className="absolute right-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[4px] text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--text-primary)]">
+            <X size={15} />
           </button>
         )}
       </div>
 
-      {isFocused && localSearch && (
-        <div className="absolute z-20 mt-2 w-full rounded-xl shadow-xl bg-gray-800/95 backdrop-blur-xl 
-                      border border-gray-700 overflow-hidden">
-          {isSearching ? (
-            <div className="px-4 py-3 text-gray-400 text-center animate-pulse">
-              Searching...
-            </div>
-          ) : searchResults.length > 0 ? (
-            <>
-              <div className="max-h-80 overflow-y-auto">
-                {searchResults.slice(0, 8).map((coin) => (
-                  <div
-                    key={coin.id}
-                    onClick={() => handleSuggestionClick(coin)}
-                    className="flex items-center px-4 py-3 cursor-pointer hover:bg-gray-700/30 
-                              transition-colors border-b border-gray-700 last:border-b-0"
-                  >
-                    <img
-                      src={coin.large || coin.thumb}
-                      alt={coin.name}
-                      className="w-8 h-8 mr-3 rounded-full bg-gray-700 p-1"
-                    />
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between">
-                        <span className="text-white font-medium truncate">{coin.name}</span>
-                        <span className="ml-2 text-xs text-emerald-400 uppercase">
-                          {coin.symbol}
-                        </span>
-                      </div>
-                      <div className="text-xs text-gray-400 mt-1">
-                        Rank: {coin.market_cap_rank || 'N/A'}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              {searchResults.length > 8 && (
-                <div className="px-4 py-2 text-xs text-center text-gray-400 border-t border-gray-700">
-                  Showing top 8 of {searchResults.length} results
-                </div>
+      <AnimatePresence>
+        {showSuggestions && (
+          <motion.div
+            id={listboxId}
+            role="listbox"
+            aria-label="Coin search suggestions"
+            className="search-suggestions absolute left-0 right-0 top-[calc(100%+8px)] z-[45] overflow-hidden rounded-lg border shadow-2xl"
+            initial={{ opacity: 0, y: -5, scale: 0.99 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -4, scale: 0.99 }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
+          >
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-3.5 py-2.5">
+              <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">Matching assets</span>
+              {isSearching || isDebouncing ? (
+                <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                  <LoaderCircle size={13} className="animate-spin" /> Searching
+                </span>
+              ) : (
+                <span className="text-[11px] text-[var(--text-muted)]">{searchResults.length} {searchResults.length === 1 ? "result" : "results"}</span>
               )}
-            </>
-          ) : (
-            <div className="px-4 py-3 text-gray-400 text-center">
-              No results found for "{localSearch}"
             </div>
-          )}
-        </div>
-      )}
+
+            {isSearching || isDebouncing ? (
+              <div className="flex items-center gap-3 px-4 py-5 text-[13px] text-[var(--text-secondary)]">
+                <LoaderCircle size={16} className="animate-spin text-[var(--accent)]" />
+                Searching the asset index…
+              </div>
+            ) : isError ? (
+              <div className="flex items-center gap-3 px-4 py-5 text-[13px] text-[var(--text-secondary)]">
+                <SearchX size={17} className="text-[var(--text-muted)]" />
+                Search is temporarily unavailable. Try again.
+              </div>
+            ) : suggestions.length ? (
+              <>
+                <div className="max-h-[min(360px,55vh)] overflow-y-auto p-1.5">
+                  {suggestions.map((coin, index) => (
+                    <button
+                      id={`${listboxId}-option-${index}`}
+                      key={coin.id}
+                      ref={(node) => { optionRefs.current[index] = node; }}
+                      type="button"
+                      role="option"
+                      aria-selected={index === activeIndex}
+                      onMouseEnter={() => setActiveIndex(index)}
+                      onMouseDown={(event) => event.preventDefault()}
+                      onClick={() => selectCoin(coin)}
+                      className={`search-suggestion flex min-h-[58px] w-full items-center gap-3 rounded-md px-2.5 py-2 text-left transition-colors ${index === activeIndex ? "search-suggestion-active" : ""}`}
+                    >
+                      <img src={coin.large || coin.thumb} alt="" className="h-9 w-9 shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-hover)] object-contain p-1" loading="lazy" />
+                      <span className="min-w-0 flex-1">
+                        <span className="flex min-w-0 items-center gap-2">
+                          <span className="truncate text-[13px] font-medium text-[var(--text-primary)]">{coin.name}</span>
+                          <span className="shrink-0 text-[10px] font-medium uppercase tracking-[0.08em] text-[var(--text-muted)]">{coin.symbol}</span>
+                        </span>
+                        <span className="mt-0.5 block text-[11px] text-[var(--text-muted)]">Market rank {coin.market_cap_rank || "not ranked"}</span>
+                      </span>
+                      <ArrowUpRight size={15} className="shrink-0 text-[var(--text-muted)]" />
+                    </button>
+                  ))}
+                </div>
+                {searchResults.length > 8 && (
+                  <div className="border-t border-[var(--border-subtle)] px-3.5 py-2 text-[11px] text-[var(--text-muted)]">
+                    Showing the first 8 of {searchResults.length} matches
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="flex items-center gap-3 px-4 py-5 text-[13px] text-[var(--text-secondary)]">
+                <SearchX size={17} className="text-[var(--text-muted)]" />
+                No assets found for “{debouncedSearch}”.
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
-};
-
-export default SearchBar;
+}
