@@ -2713,3 +2713,47 @@ html.lenis.lenis-smooth {
     animation: none !important;
   }
 }
+
+
+/* Frosted, theme-aware dropdown and navigation menu surfaces. */
+.custom-select-menu,
+.search-suggestions,
+.mobile-nav-panel {
+  border-color: color-mix(in srgb, var(--border-strong) 82%, transparent);
+  background: color-mix(in srgb, var(--surface-raised) 74%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(138%);
+  backdrop-filter: blur(22px) saturate(138%);
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, .16),
+    inset 0 1px 0 color-mix(in srgb, white 8%, transparent);
+}
+
+:root[data-theme="dark"] .custom-select-menu,
+:root[data-theme="dark"] .search-suggestions,
+:root[data-theme="dark"] .mobile-nav-panel {
+  border-color: rgba(242, 242, 242, .13);
+  background: rgba(35, 34, 37, .74);
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, .24),
+    inset 0 1px 0 rgba(255, 255, 255, .055);
+}
+
+:root[data-theme="light"] .custom-select-menu,
+:root[data-theme="light"] .search-suggestions,
+:root[data-theme="light"] .mobile-nav-panel {
+  border-color: rgba(35, 34, 37, .11);
+  background: rgba(255, 255, 255, .76);
+  box-shadow:
+    0 16px 38px rgba(35, 34, 37, .10),
+    inset 0 1px 0 rgba(255, 255, 255, .88);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .custom-select-menu,
+  .search-suggestions,
+  .mobile-nav-panel {
+    background: var(--surface-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
