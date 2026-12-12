@@ -1,19 +1,14 @@
-import React from 'react'
-import { TbBrandCoinbase } from "react-icons/tb";
-import { SiBitcoinsv } from "react-icons/si";
-import { Link } from 'react-router';
-const Logo = () => {
-  return (
-    <div className="flex-shrink-0 flex items-center space-x-2 text-white">
-            <Link to="/">
-            
-            <SiBitcoinsv className="h-9 w-9 text-[#51fabcfa]/80" />
-            </Link>
-            <div className="hidden md:flex items-center">
-              <span className="text-xl font-bold">CryptoTracker</span>
-            </div>
-          </div>
-  )
-}
+import { Activity } from "lucide-react";
+import { Link } from "react-router";
 
-export default Logo
+export default function Logo() {
+  return <Link to="/" className="group inline-flex min-w-0 items-center gap-2.5 text-[var(--text-primary)]" aria-label="CryptoTracker home">
+    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[var(--border-strong)] bg-[var(--accent-soft)] text-[var(--accent)] transition-colors group-hover:border-[var(--accent)]">
+      <Activity size={19} strokeWidth={1.8}/>
+    </span>
+    <span className="min-w-0 leading-tight">
+      <span className="block text-[15px] font-semibold tracking-[-0.035em]">CryptoTracker</span>
+      <span className="mt-0.5 hidden text-[9px] font-medium uppercase tracking-[0.16em] text-[var(--text-muted)] sm:block">Market intelligence</span>
+    </span>
+  </Link>;
+}
