@@ -2430,20 +2430,20 @@ html.lenis.lenis-smooth {
 /* Directional pulse-flow interaction shared across the trading interface. */
 :root {
   --crypto-hover-glint: rgba(88, 212, 197, .24);
-  --crypto-table-pulse: rgba(88, 212, 197, .20);
-  --crypto-table-pulse-soft: rgba(88, 212, 197, .08);
+  --crypto-table-pulse: rgba(88, 212, 197, .12);
+  --crypto-table-pulse-soft: rgba(88, 212, 197, .045);
 }
 
 :root[data-theme="dark"] {
   --crypto-hover-glint: rgba(88, 212, 197, .25);
-  --crypto-table-pulse: rgba(88, 212, 197, .22);
-  --crypto-table-pulse-soft: rgba(88, 212, 197, .09);
+  --crypto-table-pulse: rgba(88, 212, 197, .13);
+  --crypto-table-pulse-soft: rgba(88, 212, 197, .05);
 }
 
 :root[data-theme="light"] {
   --crypto-hover-glint: rgba(44, 153, 140, .17);
-  --crypto-table-pulse: rgba(44, 153, 140, .16);
-  --crypto-table-pulse-soft: rgba(44, 153, 140, .065);
+  --crypto-table-pulse: rgba(44, 153, 140, .085);
+  --crypto-table-pulse-soft: rgba(44, 153, 140, .032);
 }
 
 .market-table-scroll,
@@ -2477,7 +2477,7 @@ html.lenis.lenis-smooth {
   z-index: 0;
   width: max(100cqw, 860px);
   pointer-events: none;
-  background-color: var(--surface-hover);
+  background-color: color-mix(in srgb, var(--surface-hover) 42%, transparent);
   background-image: linear-gradient(
     105deg,
     transparent 40%,

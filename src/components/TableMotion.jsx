@@ -34,12 +34,12 @@ const tablePulseOverlayVariants = {
     backgroundPosition: "100% 0%",
   },
   hover: {
-    opacity: 1,
+    opacity: 0.54,
     backgroundPosition: ["100% 0%", "0% 0%"],
     transition: {
-      opacity: { duration: 0.14, ease: "easeOut" },
+      opacity: { duration: 0.24, ease: "easeOut" },
       backgroundPosition: {
-        duration: 1.05,
+        duration: 1.85,
         ease: "linear",
         repeat: Infinity,
         repeatType: "loop",
