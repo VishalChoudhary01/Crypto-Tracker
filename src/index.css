@@ -2435,7 +2435,7 @@ html.lenis.lenis-smooth {
 
 :root[data-theme="dark"] {
   --crypto-hover-glint: rgba(88, 212, 197, .25);
-  --crypto-hover-row: rgba(88, 212, 197, .09);
+  --crypto-hover-row: rgba(88, 212, 197, .105);
 }
 
 :root[data-theme="light"] {
@@ -2544,10 +2544,13 @@ html.lenis.lenis-smooth {
     background-image: linear-gradient(
       95deg,
       transparent 0%,
-      var(--crypto-hover-row) 48%,
+      color-mix(in srgb, var(--crypto-hover-row) 34%, transparent) 28%,
+      var(--crypto-hover-row) 50%,
+      color-mix(in srgb, var(--crypto-hover-row) 34%, transparent) 72%,
       transparent 100%
     );
-    animation: crypto-table-row-flow 720ms cubic-bezier(.16, 1, .3, 1) both;
+    /* Keep the directional pulse moving for as long as the row is hovered. */
+    animation: crypto-table-row-flow 1.8s linear infinite;
   }
 
   .custom-select-trigger.crypto-hover-flow:hover,
