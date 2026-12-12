@@ -451,7 +451,7 @@ const SavedCoins = () => {
           )}
 
           <div className="saved-table-shell hidden overflow-hidden rounded-lg border md:block">
-            <div className="overflow-x-auto">
+            <div data-lenis-prevent className="saved-table-scroll themed-scrollbar overflow-x-auto">
               <table className="saved-table w-full min-w-[860px] border-collapse text-left">
                 <thead>
                   <tr>

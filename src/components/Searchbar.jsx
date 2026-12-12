@@ -162,7 +162,10 @@ export default function SearchBar({ onCoinSelect }) {
               </div>
             ) : suggestions.length ? (
               <>
-                <div className="max-h-[min(360px,55vh)] overflow-y-auto p-1.5">
+                <div
+                  data-lenis-prevent
+                  className="themed-scrollbar max-h-[min(360px,55vh)] overflow-y-auto p-1.5"
+                >
                   {suggestions.map((coin, index) => (
                     <button
                       id={`${listboxId}-option-${index}`}

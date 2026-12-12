@@ -131,7 +131,7 @@ const CoinTable = () => {
         </div>
 
         <div className="market-table-shell overflow-hidden rounded-lg border">
-          <div className="market-table-scroll overflow-x-auto">
+          <div data-lenis-prevent className="market-table-scroll themed-scrollbar overflow-x-auto">
             <table className="market-table w-full min-w-[780px] border-collapse text-left">
               <thead><tr>
                 <th className="w-[68px]">#</th><th className="min-w-[190px]">Asset</th>

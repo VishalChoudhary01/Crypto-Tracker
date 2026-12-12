@@ -107,7 +107,8 @@ export default function CustomSelect({
             id={`${id}-listbox`}
             role="listbox"
             aria-labelledby={`${id}-trigger`}
-            className="custom-select-menu absolute left-0 right-0 top-[calc(100%+7px)] z-[45] max-h-72 overflow-y-auto rounded-md border shadow-xl"
+            data-lenis-prevent
+            className="custom-select-menu themed-scrollbar absolute left-0 right-0 top-[calc(100%+7px)] z-[45] max-h-72 overflow-y-auto rounded-md border shadow-xl"
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -3 }}

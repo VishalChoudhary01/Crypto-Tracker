@@ -1513,3 +1513,13 @@ This correction preserves the existing Redux filter state, CoinGecko integration
 - Top Coins and Trending now render the existing plain animated bookmark when an asset is not saved and switch to the bookmark-with-check component when saved.
 - The saved-state transition calls the icon's imperative animation handle. Hover animation is also supported; reduced-motion preferences are respected.
 - The Saved Coins page retains its separate remove action; the bookmark-check denotes saved state on the places where assets can be added to the watchlist.
+
+
+## Document scrolling and themed native scrollbars
+
+- Added Lenis 1.3.30 at the document root for restrained smooth wheel scrolling. It uses an automatic RAF loop, keeps touch scrolling native, enables anchor links and respects reduced-motion preferences.
+- Removed the background wrapper's separate `overflow-auto` scroll root so the document remains the single page-level scroll surface.
+- No Lenis stop/start, lock/unlock, auto-toggle, overflow-hidden or body scroll-lock behavior is used.
+- Search suggestions, custom dropdown option lists, the Top Coins horizontal table, the Saved Coins horizontal table and asset-detail modal content are marked `data-lenis-prevent`; their own scrolling remains native.
+- Added theme-aware thin scrollbar styling using the existing dark/light tokens. Scrollbar thumbs use a subtle neutral surface and transition to the brand accent on hover.
+- No overscroll containment is applied, so normal browser scroll chaining is preserved.

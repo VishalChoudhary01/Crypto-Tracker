@@ -2,7 +2,7 @@ import React from 'react';
 
 const CryptoBackground = ({ children }) => {
   return (
-    <div className="relative w-full min-h-screen overflow-auto"> 
+    <div className="relative w-full min-h-screen overflow-x-clip"> 
       
       {/* Background container */}
       <div className="absolute inset-0 z-0">

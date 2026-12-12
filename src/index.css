@@ -25,6 +25,9 @@
   --control-border-hover: rgba(88,212,197,.42);
   --control-active-border: rgba(88,212,197,.52);
   --trending-card-glow: rgba(88,212,197,.13);
+  --scrollbar-thumb: rgba(167,166,170,.34);
+  --scrollbar-thumb-hover: rgba(88,212,197,.76);
+  --scrollbar-track: rgba(35,34,37,.22);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -51,6 +54,9 @@
   --control-border-hover: rgba(11,117,109,.34);
   --control-active-border: rgba(11,117,109,.48);
   --trending-card-glow: rgba(11,117,109,.10);
+  --scrollbar-thumb: rgba(98,102,110,.34);
+  --scrollbar-thumb-hover: rgba(11,117,109,.72);
+  --scrollbar-track: rgba(237,241,243,.72);
 }
 html { min-width:320px; background:var(--canvas); scroll-behavior:smooth; }
 body { min-width:320px; min-height:100vh; margin:0; background:var(--canvas); color:var(--text-primary); font-family:var(--font-ui); font-size:14px; font-weight:400; line-height:1.55; transition:background-color 180ms ease,color 180ms ease; }
@@ -628,5 +634,72 @@ button,input,select,textarea { font:inherit; } button { cursor:pointer; } button
 @media (max-width: 639px) {
   .saved-toolbar .saved-refresh {
     width: 100%;
+  }
+}
+
+
+/* Theme-aware native scrollbar treatment for the page and nested surfaces. */
+html,
+body,
+.themed-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.themed-scrollbar::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track,
+.themed-scrollbar::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb,
+.themed-scrollbar::-webkit-scrollbar-thumb {
+  min-height: 28px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--scrollbar-thumb);
+  background-clip: padding-box;
+  transition: background-color 150ms ease;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover,
+.themed-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+  background-clip: padding-box;
+}
+
+/* Lenis is attached to document scrolling only; nested regions stay native. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.themed-scrollbar {
+  overscroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  html::-webkit-scrollbar-thumb,
+  body::-webkit-scrollbar-thumb,
+  .themed-scrollbar::-webkit-scrollbar-thumb {
+    transition: none;
   }
 }

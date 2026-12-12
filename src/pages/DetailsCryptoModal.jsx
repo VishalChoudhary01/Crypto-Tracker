@@ -104,7 +104,10 @@ const DetailsCryptoModal = () => {
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-8 custom-scroll">
+        <div
+          data-lenis-prevent
+          className="custom-scroll themed-scrollbar flex-1 overflow-auto p-6 grid grid-cols-1 md:grid-cols-2 gap-8"
+        >
           {/* Left Column */}
           <div className="space-y-6">
             {/* Price Section */}
