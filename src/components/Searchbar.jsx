@@ -2,7 +2,9 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useDebounce } from "use-debounce";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, LoaderCircle, Search, SearchX, X } from "lucide-react";
+import { useIconHover } from "@animateicons/react";
+import { ArrowUpRight, LoaderCircle, SearchX, X } from "lucide-react";
+import { SearchIcon } from "@animateicons/react/lucide";
 import { setSearchQuery, setSelectedCoinId } from "../features/filterSlice";
 import { useGetSearchCoinsQuery } from "../services/api";
 
@@ -12,6 +14,7 @@ export default function SearchBar({ onCoinSelect }) {
   const wrapperRef = useRef(null);
   const optionRefs = useRef([]);
   const inputRef = useRef(null);
+  const { ref: searchIconRef, triggerProps: searchIconTriggerProps } = useIconHover({ trigger: "hover" });
   const [localSearch, setLocalSearch] = useState("");
   const [debouncedSearch] = useDebounce(localSearch, 300);
   const [isFocused, setIsFocused] = useState(false);
@@ -54,6 +57,7 @@ export default function SearchBar({ onCoinSelect }) {
     dispatch(setSelectedCoinId(null));
     dispatch(setSearchQuery(""));
     inputRef.current?.focus();
+    searchIconRef.current?.startAnimation();
   };
 
   const selectCoin = (coin) => {
@@ -87,8 +91,12 @@ export default function SearchBar({ onCoinSelect }) {
       <label className="mb-1.5 block text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]" htmlFor={`${listboxId}-input`}>
         Search market
       </label>
-      <div className={`search-field relative flex min-h-11 items-center rounded-md border transition-colors ${isFocused ? "search-field-focused" : ""}`}>
-        <Search size={17} className="pointer-events-none absolute left-3.5 shrink-0 text-[var(--text-muted)]" strokeWidth={1.8} aria-hidden="true" />
+      <div
+        className={`search-field relative flex min-h-11 items-center rounded-md border transition-colors ${isFocused ? "search-field-focused" : ""}`}
+        onMouseEnter={searchIconTriggerProps.onMouseEnter}
+        onMouseLeave={searchIconTriggerProps.onMouseLeave}
+      >
+        <SearchIcon ref={searchIconRef} size={17} className="pointer-events-none absolute left-3.5 text-[var(--text-muted)]" />
         <input
           ref={inputRef}
           id={`${listboxId}-input`}
@@ -99,7 +107,10 @@ export default function SearchBar({ onCoinSelect }) {
           placeholder="Search by coin name or ticker"
           value={localSearch}
           onChange={(event) => setLocalSearch(event.target.value)}
-          onFocus={() => setIsFocused(true)}
+          onFocus={() => {
+            setIsFocused(true);
+            searchIconRef.current?.startAnimation();
+          }}
           onKeyDown={handleKeyDown}
           aria-autocomplete="list"
           aria-expanded={showSuggestions}
