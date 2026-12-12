@@ -151,14 +151,20 @@ export default function SearchBar({ onCoinSelect }) {
             </div>
 
             {isSearching || isDebouncing ? (
-              <div className="flex items-center gap-3 px-4 py-5 text-[13px] text-[var(--text-secondary)]">
-                <LoaderCircle size={16} className="animate-spin text-[var(--accent)]" />
-                Searching the asset index…
+              <div className="search-feedback-state is-loading" role="status" aria-live="polite">
+                <span className="search-feedback-spinner" aria-hidden="true" />
+                <span className="search-feedback-copy">
+                  <span className="search-feedback-title">Searching market assets</span>
+                  <span className="search-feedback-description">Matching names and tickers…</span>
+                </span>
               </div>
             ) : isError ? (
-              <div className="flex items-center gap-3 px-4 py-5 text-[13px] text-[var(--text-secondary)]">
-                <SearchX size={17} className="text-[var(--text-muted)]" />
-                Search is temporarily unavailable. Try again.
+              <div className="search-feedback-state is-error" role="status">
+                <span className="search-feedback-icon" aria-hidden="true"><SearchX size={17} /></span>
+                <span className="search-feedback-copy">
+                  <span className="search-feedback-title">Search is temporarily unavailable</span>
+                  <span className="search-feedback-description">Check your connection and try searching again.</span>
+                </span>
               </div>
             ) : suggestions.length ? (
               <>
@@ -198,9 +204,12 @@ export default function SearchBar({ onCoinSelect }) {
                 )}
               </>
             ) : (
-              <div className="flex items-center gap-3 px-4 py-5 text-[13px] text-[var(--text-secondary)]">
-                <SearchX size={17} className="text-[var(--text-muted)]" />
-                No assets found for “{debouncedSearch}”.
+              <div className="search-feedback-state" role="status">
+                <span className="search-feedback-icon" aria-hidden="true"><SearchX size={17} /></span>
+                <span className="search-feedback-copy">
+                  <span className="search-feedback-title">No matching assets</span>
+                  <span className="search-feedback-description">No results for “{debouncedSearch}”. Try another name or ticker.</span>
+                </span>
               </div>
             )}
           </motion.div>

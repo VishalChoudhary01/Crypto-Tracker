@@ -89,13 +89,18 @@ const CoinTable = () => {
     event.stopPropagation();
     dispatch(toggleSavedCoin(coin));
     setShowFeedback(coin.id);
-    window.setTimeout(() => setShowFeedback(null), 1100);
   };
+  useEffect(() => {
+    if (!showFeedback) return undefined;
+    const timeout = window.setTimeout(() => setShowFeedback(null), 1100);
+    return () => window.clearTimeout(timeout);
+  }, [showFeedback]);
+
   const openCoin = (coin) => dispatch(setSelectedCoinId(coin.id));
 
   return (
     <>
-      {allFetching && <Loader />}
+      {allFetching && <Loader label="Updating market data" />}
       <section className="market-page min-w-0">
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.32, ease: "easeOut" }}

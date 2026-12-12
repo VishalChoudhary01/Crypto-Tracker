@@ -1534,3 +1534,12 @@ This correction preserves the existing Redux filter state, CoinGecko integration
 - Added Escape/backdrop dismissal, an accessible dialog name/description, close-button focus, a simple keyboard focus loop, and focus restoration when the modal closes.
 - The modal's own content area keeps native scroll behavior with `data-lenis-prevent` and the shared themed scrollbar. No document scroll lock, Lenis stop/start, or body overflow mutation is introduced.
 - Dark/light theme styles use existing semantic surface, border, text, accent and performance tokens. The modal uses the shared restrained radius scale and responsive layout rules.
+
+
+## Shared feedback and utility states — December 2026
+
+- Replaced the legacy green/red notification tile with a compact, theme-aware watchlist toast. Added and removed states use semantic feedback styling, accessible live announcements, restrained entry/exit motion and a timed progress indicator.
+- Replaced the neon full-viewport loader with a compact inline loading status and a centered page-loading variant. Top Coins uses the inline status while fetching; Trending uses the centered state before its first data result, avoiding a full-screen loader during background updates.
+- Search autocomplete now presents consistent loading, unavailable and no-results states using shared theme tokens, concise labels and accessible status announcements.
+- Top Coins toast dismissal timers clean up when the selected feedback changes or the component unmounts. Trending and Saved Coins retain their existing cleanup behavior.
+- Shared feedback styling respects dark/light themes, reduced motion, safe-area insets and the existing control/card radius system. No API or Redux data behavior was changed.

@@ -1329,3 +1329,183 @@ html.lenis.lenis-smooth {
     animation: none !important;
   }
 }
+
+
+/* Shared feedback surfaces: toast, loading and search result states. */
+.market-toast-position {
+  position: fixed;
+  z-index: 70;
+  top: calc(68px + env(safe-area-inset-top) + 12px);
+  right: max(14px, env(safe-area-inset-right));
+  width: min(350px, calc(100vw - 28px));
+  pointer-events: none;
+}
+.market-toast {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
+  padding: 12px;
+  color: var(--text-primary);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .2);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  pointer-events: auto;
+}
+.market-toast.is-success {
+  border-color: color-mix(in srgb, var(--positive) 34%, var(--border-strong));
+}
+.market-toast.is-removed {
+  border-color: var(--border-strong);
+}
+.market-toast-icon {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text-secondary);
+}
+.market-toast.is-success .market-toast-icon {
+  border-color: color-mix(in srgb, var(--positive) 30%, transparent);
+  background: var(--positive-soft);
+  color: var(--positive);
+}
+.market-toast-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 2px;
+}
+.market-toast-title {
+  overflow: hidden;
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.market-toast-description {
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.market-toast-dismiss-mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--text-muted);
+  opacity: .65;
+}
+.market-toast-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: right center;
+}
+.market-inline-loader {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.market-page-loader {
+  display: flex;
+  min-height: clamp(280px, 48vh, 500px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.market-loader-spinner,
+.search-feedback-spinner {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  border: 1.5px solid var(--control-border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: market-feedback-spin .8s linear infinite;
+}
+.market-page-loader .market-loader-spinner {
+  width: 22px;
+  height: 22px;
+  border-width: 2px;
+}
+@keyframes market-feedback-spin {
+  to { transform: rotate(360deg); }
+}
+.search-feedback-state {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  padding: 16px 15px;
+}
+.search-feedback-icon {
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text-muted);
+}
+.search-feedback-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.search-feedback-title {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.search-feedback-description {
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+.search-feedback-state.is-loading {
+  border-bottom: 1px solid var(--border-subtle);
+}
+.search-feedback-state.is-loading .search-feedback-title {
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  .market-toast-position {
+    top: calc(64px + env(safe-area-inset-top) + 9px);
+    right: max(10px, env(safe-area-inset-right));
+    width: min(340px, calc(100vw - 20px));
+  }
+  .market-toast {
+    padding: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .market-loader-spinner,
+  .search-feedback-spinner {
+    animation: none;
+  }
+}

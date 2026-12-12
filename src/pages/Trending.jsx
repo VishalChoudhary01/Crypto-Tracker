@@ -135,7 +135,9 @@ const TrendingCoins = () => {
 
   const trendingCoins = currentTrendingCoins ?? [];
 
-  if (isLoading || (isFetching && !currentTrendingCoins)) return <Loader />;
+  if (isLoading || (isFetching && !currentTrendingCoins)) {
+    return <Loader variant="page" label="Loading trending assets" />;
+  }
 
   return (
     <section className="trending-page min-w-0">
