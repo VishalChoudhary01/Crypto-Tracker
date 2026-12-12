@@ -109,11 +109,11 @@ const CoinTable = () => {
             <div className="mb-2 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />Market overview
             </div>
-            <h1 className="text-[25px] font-medium leading-tight tracking-[-0.045em] text-[var(--text-primary)] sm:text-[30px]">Cryptocurrency markets</h1>
+            <h1 className="page-intro-title">Cryptocurrency markets</h1>
           </div>
         </motion.div>
 
-        <section className="market-toolbar mb-5 rounded-lg border p-3.5 sm:p-4" aria-label="Market filters">
+        <section className="page-control-surface market-toolbar mb-5" aria-label="Market filters">
           <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(250px,1.6fr)_minmax(170px,1fr)_minmax(140px,.8fr)_minmax(210px,1.2fr)] xl:items-end">
             <div className="order-1 min-w-0"><SearchBar onCoinSelect={openCoin} /></div>
             <div className="order-2 min-w-0"><CustomSelect label="Currency" value={currency} options={currencyOptions} onChange={(value) => { dispatch(setCurrency(value)); dispatch(setPage(1)); }} /></div>

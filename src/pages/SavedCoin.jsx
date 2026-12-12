@@ -362,19 +362,19 @@ const SavedCoins = () => {
         initial={{ opacity: 0, y: 7 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.26, ease: "easeOut" }}
-        className="page-intro-layout mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+        className="page-intro-layout page-controls-layer mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
       >
         <div className="min-w-0 page-intro-copy">
           <div className="mb-2 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.15em] text-[var(--accent)]">
             <AnimatedSectionIcon Icon={BookmarkIcon} size={14} />
             Your market watchlist
           </div>
-          <h1 className="text-[25px] font-medium leading-tight tracking-[-0.04em] text-[var(--text-primary)] sm:text-[30px]">
+          <h1 className="page-intro-title">
             Saved coins
           </h1>
         </div>
 
-        <div className="saved-toolbar mt-1 grid w-full min-w-0 grid-cols-1 gap-3 rounded-lg border p-3 sm:grid-cols-2 sm:p-3.5 lg:grid-cols-[minmax(170px,1fr)_minmax(220px,1.25fr)_auto] lg:items-end">
+        <div className="page-control-surface saved-toolbar grid w-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(160px,0.85fr)_minmax(190px,1.1fr)_auto] lg:items-end">
           <CustomSelect
             label="Display currency"
             value={currency}

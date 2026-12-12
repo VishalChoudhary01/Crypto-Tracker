@@ -14,9 +14,30 @@ export default function CustomSelect({
   const rootRef = useRef(null);
   const optionRefs = useRef([]);
   const [isOpen, setIsOpen] = useState(false);
+  const [menuPlacement, setMenuPlacement] = useState("bottom");
   const selectedIndex = Math.max(0, options.findIndex((option) => option.value === value));
   const [activeIndex, setActiveIndex] = useState(selectedIndex);
   const selectedOption = options[selectedIndex];
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const updatePlacement = () => {
+      const bounds = rootRef.current?.getBoundingClientRect();
+      if (!bounds) return;
+
+      const estimatedMenuHeight = Math.min(options.length * 40 + 2, 288);
+      const roomBelow = window.innerHeight - bounds.bottom - 14;
+      const roomAbove = bounds.top - 14;
+      setMenuPlacement(
+        roomBelow < estimatedMenuHeight && roomAbove > roomBelow ? "top" : "bottom"
+      );
+    };
+
+    updatePlacement();
+    window.addEventListener("resize", updatePlacement);
+    return () => window.removeEventListener("resize", updatePlacement);
+  }, [isOpen, options.length]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -108,7 +129,7 @@ export default function CustomSelect({
             role="listbox"
             aria-labelledby={`${id}-trigger`}
             data-lenis-prevent
-            className="custom-select-menu themed-scrollbar absolute left-0 right-0 top-[calc(100%+7px)] z-[45] max-h-72 overflow-y-auto rounded-md border shadow-xl"
+            className={`custom-select-menu themed-scrollbar absolute left-0 right-0 z-[80] overflow-y-auto rounded-md border shadow-xl ${menuPlacement === "top" ? "bottom-[calc(100%+7px)]" : "top-[calc(100%+7px)]"}`}
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -3 }}

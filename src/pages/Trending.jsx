@@ -147,19 +147,19 @@ const TrendingCoins = () => {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.28, ease: "easeOut" }}
-        className="page-intro-layout mb-7 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+        className="page-intro-layout page-controls-layer mb-7 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
       >
         <div className="min-w-0 page-intro-copy">
           <div className="mb-2 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.15em] text-[var(--accent)]">
             <Flame size={14} strokeWidth={1.8} />
             Market discovery
           </div>
-          <h1 className="text-[25px] font-medium leading-tight tracking-[-0.04em] text-[var(--text-primary)] sm:text-[30px]">
+          <h1 className="page-intro-title">
             Trending coins
           </h1>
         </div>
 
-        <div className="flex w-full min-w-0 flex-col items-start gap-3 sm:w-auto sm:flex-row sm:items-end">
+        <div className="page-control-surface trending-toolbar flex w-full min-w-0 flex-col items-start gap-3 sm:w-auto sm:flex-row sm:items-end">
           <div className="min-w-0 sm:w-[190px]">
             <CustomSelect
               label="Display currency"

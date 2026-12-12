@@ -2196,3 +2196,125 @@ html.lenis.lenis-smooth {
     backdrop-filter: none;
   }
 }
+
+
+/* Consistent control surfaces and a clear stacking layer for every page dropdown. */
+.page-control-surface {
+  position: relative;
+  z-index: 30;
+  isolation: isolate;
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--border-strong) 78%, transparent);
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--surface-raised) 88%, transparent);
+  padding: 13px 14px;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, .055),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+  -webkit-backdrop-filter: blur(14px) saturate(118%);
+  backdrop-filter: blur(14px) saturate(118%);
+}
+
+.page-controls-layer {
+  position: relative;
+  z-index: 30;
+  overflow: visible;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.page-intro-title {
+  color: var(--text-primary);
+  font-size: clamp(23px, 2vw, 27px);
+  font-weight: 440;
+  line-height: 1.16;
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+
+.page-intro-copy {
+  padding: 12px 17px 13px;
+}
+
+.page-control-surface .custom-select-menu {
+  z-index: 80;
+  max-height: min(18rem, calc(100dvh - 150px));
+  overscroll-behavior: contain;
+}
+
+.page-control-surface .custom-select-option {
+  min-height: 42px;
+  padding-inline: 14px;
+}
+
+.saved-toolbar {
+  width: 100%;
+  flex: 0 1 auto;
+  margin-top: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.trending-toolbar {
+  width: 100%;
+  max-width: 440px;
+  flex: 0 1 440px;
+}
+
+:root[data-theme="dark"] .page-control-surface {
+  border-color: rgba(242, 242, 242, .15);
+  background: rgba(42, 41, 45, .88);
+  box-shadow:
+    0 9px 26px rgba(0, 0, 0, .14),
+    inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+
+:root[data-theme="light"] .page-control-surface {
+  border-color: rgba(35, 34, 37, .12);
+  background: rgba(255, 255, 255, .88);
+  box-shadow:
+    0 9px 24px rgba(35, 34, 37, .055),
+    inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+
+@media (min-width: 1024px) {
+  .page-controls-layer {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .saved-toolbar {
+    width: min(100%, 650px);
+    flex-basis: 650px;
+    grid-template-columns: minmax(150px, .85fr) minmax(190px, 1.15fr) auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .page-intro-title {
+    font-size: 23px;
+    font-weight: 440;
+    letter-spacing: -0.03em;
+  }
+
+  .page-control-surface {
+    border-radius: var(--radius-panel);
+    padding: 12px;
+    -webkit-backdrop-filter: blur(11px) saturate(114%);
+    backdrop-filter: blur(11px) saturate(114%);
+  }
+
+  .saved-toolbar,
+  .trending-toolbar {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .page-control-surface {
+    background: var(--surface-raised);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
