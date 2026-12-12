@@ -470,7 +470,7 @@ const DetailsCryptoModal = () => {
                         Current price <span className="asset-modal-currency">· {activeCurrency.toUpperCase()}</span>
                       </p>
                       <p className="asset-modal-price tabular-nums">
-                        {formatFiat(currentPrice, activeCurrency, { maximumFractionDigits: 8 })}
+                        {formatFiat(currentPrice, activeCurrency, { minimumFractionDigits: 2, maximumFractionDigits: 8 })}
                       </p>
                     </div>
 
