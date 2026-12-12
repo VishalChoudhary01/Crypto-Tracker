@@ -3309,3 +3309,99 @@ html.lenis.lenis-smooth {
     transform: none;
   }
 }
+
+
+/* Dual-orbit brand loader — balanced scale, close logo spacing, responsive sizing. */
+.market-loader-visual {
+  width: clamp(196px, 21vw, 210px);
+  isolation: isolate;
+}
+
+.market-loader-orbit {
+  border-width: 1.5px;
+}
+
+.market-loader-orbit-outer {
+  inset: 0;
+  border-top-color: var(--loader-orbit-arc);
+  border-right-color: color-mix(in srgb, var(--loader-orbit-arc) 34%, transparent);
+  border-bottom-color: var(--loader-orbit-track);
+  border-left-color: color-mix(in srgb, var(--loader-orbit-track) 54%, transparent);
+}
+
+.market-loader-orbit-inner {
+  inset: 15px;
+  border-width: 1.5px;
+  border-top-color: color-mix(in srgb, var(--loader-orbit-track) 82%, transparent);
+  border-right-color: color-mix(in srgb, var(--loader-orbit-arc) 28%, transparent);
+  border-bottom-color: var(--loader-orbit-arc);
+  border-left-color: color-mix(in srgb, var(--loader-orbit-arc) 34%, transparent);
+}
+
+.market-loader-core {
+  width: 160px;
+  aspect-ratio: 1;
+  place-items: center;
+  will-change: transform;
+}
+
+.market-loader-brand-mark {
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+  filter: drop-shadow(0 0 13px var(--loader-orbit-glow));
+  transform-origin: center;
+}
+
+.market-inline-ring-outer {
+  animation: market-feedback-spin .88s linear infinite;
+}
+
+.market-inline-ring-inner {
+  inset: 3px;
+  border-top-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  border-right-color: var(--accent);
+  border-bottom-color: var(--loader-orbit-track);
+  border-left-color: var(--loader-orbit-track);
+  animation: market-feedback-spin-reverse .62s linear infinite;
+}
+
+@media (max-width: 640px) {
+  .market-loader-visual {
+    width: clamp(160px, 48vw, 168px);
+  }
+
+  .market-loader-orbit-inner {
+    inset: 12px;
+  }
+
+  .market-loader-core {
+    width: 128px;
+  }
+}
+
+@media (max-width: 360px) {
+  .market-loader-visual {
+    width: 152px;
+  }
+
+  .market-loader-orbit-inner {
+    inset: 11px;
+  }
+
+  .market-loader-core {
+    width: 118px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .market-loader-orbit,
+  .market-inline-ring-outer,
+  .market-inline-ring-inner {
+    animation: none;
+  }
+
+  .market-loader-core {
+    will-change: auto;
+  }
+}
