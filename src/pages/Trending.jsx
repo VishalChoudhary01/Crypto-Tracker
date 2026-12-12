@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useIconHover } from "@animateicons/react";
 import { ArrowDownRight, ArrowUpRight, Flame, TrendingUp } from "lucide-react";
 import { BookmarkIcon } from "@animateicons/react/lucide";
@@ -134,13 +134,16 @@ const TrendingCoins = () => {
   }, [showFeedback]);
 
   const trendingCoins = currentTrendingCoins ?? [];
-
-  if (isLoading || (isFetching && !currentTrendingCoins)) {
-    return <Loader variant="page" label="Loading trending assets" />;
-  }
+  const isInitialLoading = isLoading || (isFetching && !currentTrendingCoins);
 
   return (
-    <section className="trending-page min-w-0">
+    <>
+      <AnimatePresence>
+        {isInitialLoading && (
+          <Loader key="trending-initial-loader" variant="page" label="Connecting to trending market signals" />
+        )}
+      </AnimatePresence>
+      <section className="trending-page min-w-0">
       <Toast showFeedback={showFeedback} isSaved={isSaved} />
 
       <motion.header
@@ -275,7 +278,8 @@ const TrendingCoins = () => {
           })}
         </motion.div>
       )}
-    </section>
+      </section>
+    </>
   );
 };
 

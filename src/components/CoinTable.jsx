@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useIconHover } from "@animateicons/react";
 import { ArrowDownRight, ArrowUpRight, Coins } from "lucide-react";
 import { BookmarkIcon } from "@animateicons/react/lucide";
@@ -76,7 +76,7 @@ const CoinTable = () => {
   const [showFeedback, setShowFeedback] = useState(null);
   const { currency, sortBy, page, perPage, selectedCoinId } = useSelector((state) => state.filters);
   const savedCoins = useSelector((state) => state.savedCoins);
-  const { data: allCoins = [], isFetching: allFetching, isError, refetch } = useGetAllCoinsQuery({
+  const { data: allCoins = [], isLoading, isFetching: allFetching, isError, refetch } = useGetAllCoinsQuery({
     currency, order: sortBy, page, perPage, ids: selectedCoinId
   });
   const coins = allCoins;
@@ -102,7 +102,12 @@ const CoinTable = () => {
 
   return (
     <>
-      {allFetching && <Loader label="Updating market data" />}
+      <AnimatePresence>
+        {isLoading && (
+          <Loader key="market-initial-loader" variant="page" label="Connecting to live market data" />
+        )}
+      </AnimatePresence>
+      {allFetching && !isLoading && <Loader label="Updating market data" />}
       <section className="market-page min-w-0">
         <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.32, ease: "easeOut" }}
