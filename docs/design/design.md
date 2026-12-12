@@ -1425,3 +1425,19 @@ The first implementation pass adds the following shared foundations before page-
 - **Application shell:** The header and footer are shared across the three routes. The content container uses a 1440px maximum width and responsive horizontal gutters. Mobile navigation is a compact animated disclosure rather than a stretched desktop nav.
 
 This foundation does not replace the remaining page, table, trending-card, search, and detail-modal redesign work. Existing data flows and Redux/API behavior remain the source of truth.
+
+
+## Top Coins implementation — December 2026
+
+The first page redesign replaces native select controls with a reusable custom select and updates the market search/autocomplete.
+
+- Currency, row count and sort use one shared custom dropdown treatment.
+- Dropdowns support pointer interaction, Escape dismissal, outside click, active option styling, and arrow-key navigation.
+- Search retains the existing debounced CoinGecko query and Redux search state. Suggestions are limited to the first eight results and expose loading, error, empty, active and selected states.
+- Search suggestions support keyboard navigation and selection.
+- The market table retains existing query parameters, currency/sort/page-size state, pagination, watchlist actions and asset-detail selection.
+- Market rows, controls and floating suggestion/dropdown layers use the shared semantic border and radius system.
+- Responsive table overflow remains contained within the table viewport; the page itself does not force horizontal scrolling.
+- Typography remains restrained with tabular financial values and selective medium/semibold emphasis.
+
+The existing Redux and API behavior remains the source of truth. This pass does not add new market endpoints or alter the data model.
