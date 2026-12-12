@@ -1523,3 +1523,14 @@ This correction preserves the existing Redux filter state, CoinGecko integration
 - Search suggestions, custom dropdown option lists, the Top Coins horizontal table, the Saved Coins horizontal table and asset-detail modal content are marked `data-lenis-prevent`; their own scrolling remains native.
 - Added theme-aware thin scrollbar styling using the existing dark/light tokens. Scrollbar thumbs use a subtle neutral surface and transition to the brand accent on hover.
 - No overscroll containment is applied, so normal browser scroll chaining is preserved.
+
+
+## Asset Detail Modal implementation — December 2026
+
+- Rebuilt the detail modal using the existing CoinGecko detail and market-chart endpoints. The selected asset, global currency, price, market cap, 24-hour volume, circulating supply, maximum supply and existing 24-hour/7-day/30-day/1-year performance values remain connected to the same API fields.
+- Preserved all six chart ranges (24H, 7D, 14D, 30D, 90D, 1Y) and all three chart metrics (price, market cap, volume). Historical chart series use the corresponding existing response arrays.
+- Added a responsive asset identity header, current-price summary, market statistics, performance grid and theme-aware area chart with formatted axes and a custom tooltip.
+- Added loading skeletons, detail/chart error handling, chart-empty messaging and explicit retry actions.
+- Added Escape/backdrop dismissal, an accessible dialog name/description, close-button focus, a simple keyboard focus loop, and focus restoration when the modal closes.
+- The modal's own content area keeps native scroll behavior with `data-lenis-prevent` and the shared themed scrollbar. No document scroll lock, Lenis stop/start, or body overflow mutation is introduced.
+- Dark/light theme styles use existing semantic surface, border, text, accent and performance tokens. The modal uses the shared restrained radius scale and responsive layout rules.
