@@ -3166,3 +3166,135 @@ html.lenis.lenis-smooth {
     transition: none;
   }
 }
+
+
+/* Responsive header refinement: right-aligned desktop navigation and compact mobile dropdown. */
+@media (min-width: 768px) {
+  .header-nav-layout {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: clamp(20px, 3vw, 40px);
+  }
+
+  .header-navigation {
+    justify-self: end;
+    gap: clamp(20px, 2.4vw, 34px);
+  }
+
+  .header-utilities {
+    justify-self: end;
+    margin-left: clamp(0px, 0.8vw, 10px);
+  }
+}
+
+@media (max-width: 767px) {
+  .header-nav-layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0;
+  }
+
+  .header-mobile-actions {
+    grid-column: 2;
+    justify-self: end;
+    gap: 8px;
+  }
+}
+
+/* Active navigation uses a quiet leading marker instead of an underline or filled tab. */
+.header-nav-link {
+  min-width: 0;
+  padding: 0 3px 0 13px;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.header-nav-link:hover {
+  color: var(--text-primary);
+  background: transparent !important;
+}
+
+.header-nav-link.is-active {
+  color: var(--accent);
+  font-weight: 650;
+  background: transparent !important;
+  border: 0;
+  box-shadow: none !important;
+}
+
+.header-nav-indicator {
+  position: absolute;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow:
+    0 0 0 3px var(--accent-soft),
+    0 0 10px color-mix(in srgb, var(--accent) 32%, transparent);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* The mobile menu is a floating dropdown anchored to the right side of the header. */
+.mobile-nav-backdrop {
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.mobile-nav-panel {
+  top: calc(100% + 9px);
+  right: 16px;
+  left: auto;
+  width: min(288px, calc(100vw - 28px));
+  padding: 7px 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-panel);
+  background: color-mix(in srgb, var(--surface-raised) 96%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .22);
+  transform-origin: top right;
+}
+
+.mobile-nav-panel .header-nav-link {
+  width: 100%;
+  min-height: 50px;
+  justify-content: flex-start;
+  padding: 4px 8px 4px 24px;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-subtle) 80%, transparent);
+  font-size: 13px;
+  text-align: left;
+}
+
+.mobile-nav-panel .header-nav-link:last-child {
+  border-bottom: 0;
+}
+
+.mobile-nav-panel .header-nav-link.is-active {
+  color: var(--accent);
+}
+
+.mobile-nav-panel .header-nav-indicator {
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  left: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav-panel {
+    transform: none;
+  }
+}
