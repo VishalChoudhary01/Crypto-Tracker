@@ -3313,7 +3313,7 @@ html.lenis.lenis-smooth {
 
 /* Dual-orbit brand loader — balanced scale, close logo spacing, responsive sizing. */
 .market-loader-visual {
-  width: clamp(188px, 22vw, 224px);
+  width: clamp(196px, 21vw, 210px);
   isolation: isolate;
 }
 
@@ -3330,7 +3330,7 @@ html.lenis.lenis-smooth {
 }
 
 .market-loader-orbit-inner {
-  inset: 21px;
+  inset: 15px;
   border-width: 1.5px;
   border-top-color: color-mix(in srgb, var(--loader-orbit-track) 82%, transparent);
   border-right-color: color-mix(in srgb, var(--loader-orbit-arc) 28%, transparent);
@@ -3339,7 +3339,7 @@ html.lenis.lenis-smooth {
 }
 
 .market-loader-core {
-  width: 132px;
+  width: 160px;
   aspect-ratio: 1;
   place-items: center;
   will-change: transform;
@@ -3368,29 +3368,29 @@ html.lenis.lenis-smooth {
 
 @media (max-width: 640px) {
   .market-loader-visual {
-    width: clamp(160px, 48vw, 184px);
+    width: clamp(160px, 48vw, 168px);
   }
 
   .market-loader-orbit-inner {
-    inset: 16px;
+    inset: 12px;
   }
 
   .market-loader-core {
-    width: 106px;
+    width: 128px;
   }
 }
 
 @media (max-width: 360px) {
   .market-loader-visual {
-    width: 156px;
+    width: 152px;
   }
 
   .market-loader-orbit-inner {
-    inset: 15px;
+    inset: 11px;
   }
 
   .market-loader-core {
-    width: 102px;
+    width: 118px;
   }
 }
 
