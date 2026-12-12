@@ -420,7 +420,7 @@ const SavedCoins = () => {
           className="saved-empty-state rounded-lg border px-5 py-12 text-center sm:py-16"
         >
           <div className="saved-empty-icon mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg">
-            <Bookmark size={21} strokeWidth={1.6} />
+            <AnimatedSectionIcon Icon={BookmarkIcon} size={21} />
           </div>
           <h2 className="text-[15px] font-medium text-[var(--text-primary)]">Your watchlist is empty</h2>
           <p className="mx-auto mt-1.5 max-w-sm text-[12px] leading-relaxed text-[var(--text-secondary)]">
