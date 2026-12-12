@@ -157,7 +157,7 @@ const CoinTable = () => {
                       variants={tableRowMotionVariants} initial="visible" animate="visible"
                       whileHover={prefersReducedMotion ? undefined : "hover"}
                       tabIndex={0} aria-label={`View ${coin.name} details`} className="market-table-row cursor-pointer">
-                      <TableMotionCell className="rank-cell tabular-nums">#{coin.market_cap_rank ?? "—"}</TableMotionCell>
+                      <TableMotionCell pulseAnchor className="rank-cell tabular-nums">#{coin.market_cap_rank ?? "—"}</TableMotionCell>
                       <TableMotionCell><div className="flex min-w-0 items-center gap-3">
                         <img src={coin.image} alt="" loading="lazy" className="h-8 w-8 shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-raised)] object-contain p-1" />
                         <div className="min-w-0"><p className="truncate text-[13px] font-medium text-[var(--text-primary)]">{coin.name}</p><p className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[var(--text-muted)]">{coin.symbol}</p></div>

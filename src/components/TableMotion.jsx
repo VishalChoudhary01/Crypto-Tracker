@@ -16,42 +16,52 @@ export const tableRowMotionVariants = {
     transition: { duration: 0.16, ease: "easeOut" },
   },
   hover: {
-    transition: {
-      staggerChildren: 0.065,
-      delayChildren: 0.02,
-    },
+    transition: { duration: 0.12 },
   },
 };
 
-export const tableCellMotionVariants = {
+const tablePulseOverlayVariants = {
   rest: {
+    opacity: 0,
     backgroundPosition: "100% 0%",
   },
   visible: {
+    opacity: 0,
     backgroundPosition: "100% 0%",
   },
   exit: {
+    opacity: 0,
     backgroundPosition: "100% 0%",
   },
   hover: {
+    opacity: 1,
     backgroundPosition: ["100% 0%", "0% 0%"],
     transition: {
-      duration: 0.92,
-      ease: "linear",
-      repeat: Infinity,
-      repeatType: "loop",
+      opacity: { duration: 0.14, ease: "easeOut" },
+      backgroundPosition: {
+        duration: 1.05,
+        ease: "linear",
+        repeat: Infinity,
+        repeatType: "loop",
+      },
     },
   },
 };
 
-export function TableMotionCell({ children, className = "", ...props }) {
+export function TableMotionCell({ children, className = "", pulseAnchor = false, ...props }) {
   return (
-    <motion.td
+    <td
       {...props}
-      variants={tableCellMotionVariants}
-      className={`crypto-table-pulse-cell ${className}`.trim()}
+      className={`crypto-table-pulse-cell ${pulseAnchor ? "crypto-table-pulse-anchor" : ""} ${className}`.trim()}
     >
-      {children}
-    </motion.td>
+      {pulseAnchor && (
+        <motion.span
+          aria-hidden="true"
+          variants={tablePulseOverlayVariants}
+          className="crypto-table-pulse-overlay"
+        />
+      )}
+      <div className="crypto-table-cell-content">{children}</div>
+    </td>
   );
 }

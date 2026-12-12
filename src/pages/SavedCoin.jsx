@@ -132,7 +132,7 @@ function SavedAssetRow({ coin, onRemove }) {
       transition={{ layout: { duration: 0.18, ease: "easeOut" } }}
       className="saved-table-row"
     >
-      <TableMotionCell className="saved-rank-cell tabular-nums">#{coin.market_cap_rank ?? "—"}</TableMotionCell>
+      <TableMotionCell pulseAnchor className="saved-rank-cell tabular-nums">#{coin.market_cap_rank ?? "—"}</TableMotionCell>
       <TableMotionCell>
         <div className="flex min-w-0 items-center gap-3">
           <img
