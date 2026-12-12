@@ -3242,6 +3242,7 @@ html.lenis.lenis-smooth {
 
 /* The mobile menu is a floating dropdown anchored to the right side of the header. */
 .mobile-nav-backdrop {
+  inset: 68px 0 0;
   border: 0;
   background: transparent;
   cursor: default;
