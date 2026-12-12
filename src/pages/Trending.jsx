@@ -94,7 +94,7 @@ const TrendingCoins = () => {
   const { currency } = useSelector((state) => state.filters);
   const savedCoins = useSelector((state) => state.savedCoins);
   const {
-    data: trendingCoins = [],
+    currentData: currentTrendingCoins,
     isLoading,
     isFetching,
     isError,
@@ -128,7 +128,9 @@ const TrendingCoins = () => {
     return () => window.clearTimeout(timeout);
   }, [showFeedback]);
 
-  if (isLoading) return <Loader />;
+  const trendingCoins = currentTrendingCoins ?? [];
+
+  if (isLoading || (isFetching && !currentTrendingCoins)) return <Loader />;
 
   return (
     <section className="trending-page min-w-0">

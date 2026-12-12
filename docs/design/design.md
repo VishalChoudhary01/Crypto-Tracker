@@ -1473,3 +1473,16 @@ Animated icons from `@animateicons/react` must receive a ref from `useIconHover`
 - Trending cards use restrained translucent surfaces, a soft theme-aware accent wash and low-intensity backdrop blur. Their identity, rank, price, 24-hour movement and supporting market metrics follow a consistent hierarchy. The card uses one structural surface rather than nested statistic boxes.
 - Light and dark mode use the same component recipes and semantic tokens, with different neutral surface and accent values. The selected and focused control states remain visually related across themes.
 - Existing CoinGecko query, Redux currency state, bookmark synchronization, and data fields are unchanged.
+
+
+## Data-control regression fix — December 2026
+
+A verification pass identified two data-query wiring issues and corrected them:
+
+- Market sort option values now match CoinGecko's required lowercase order keys: `market_cap_desc`, `market_cap_asc`, `volume_desc`, and `volume_asc`. These values are sent directly to the existing `/coins/markets` query.
+- Top Coins currency and sort values are passed as URL parameters rather than manually concatenated query strings.
+- Trending's query now takes the selected Redux currency as its cache key/argument. It first loads the trending asset IDs from `/search/trending`, then requests market quotes for those IDs through `/coins/markets?vs_currency=...`. Price, market cap, volume, and 24-hour movement are rendered from the selected-currency market quote; BTC-denominated price remains sourced from the trending index.
+- Trending cards use `currentData` for the active currency query so data from the previously selected currency is not rendered with the new currency label while the replacement request is pending.
+- API retry/cache environment values now have safe numeric fallbacks when the Vite variables are unset or invalid.
+
+This correction preserves the existing Redux filter state, CoinGecko integration, sorting options, currency choices, saved-coin behavior, and visual design.
