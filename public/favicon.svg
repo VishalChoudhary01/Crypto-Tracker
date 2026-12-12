@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>CryptoTracker</title>
+  <rect width="64" height="64" rx="15" fill="#232225"/>
+  <path
+    d="M47 17.7C42.7 13.4 36.9 10.9 30.4 10.9C18.7 10.9 9.9 20.2 9.9 32S18.7 53.1 30.4 53.1c6.5 0 12.3-2.5 16.6-6.8"
+    stroke="#58D4C5"
+    stroke-width="4.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M18.2 34.2h7l3.8-8.1 5.1 12.4 3.7-6.5h5.1"
+    stroke="#F2F2F2"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
