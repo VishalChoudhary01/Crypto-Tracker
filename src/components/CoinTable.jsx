@@ -58,7 +58,7 @@ function BookmarkButton({ coin, isSaved, onToggle }) {
       onMouseLeave={triggerProps.onMouseLeave}
       aria-label={isSaved ? `Remove ${coin.name} from saved coins` : `Save ${coin.name}`}
       aria-pressed={isSaved}
-      className={`market-bookmark inline-flex h-9 w-9 items-center justify-center rounded-md transition-colors ${isSaved ? "is-saved" : ""}`}
+      className={`market-bookmark crypto-hover-flow inline-flex h-9 w-9 items-center justify-center rounded-md transition-colors ${isSaved ? "is-saved" : ""}`}
     >
       {isSaved ? (
         <BookmarkCheckIcon ref={ref} size={16} />
@@ -145,7 +145,7 @@ const CoinTable = () => {
                   <tr><td colSpan="7" className="px-5 py-14 text-center">
                     <p className="text-[13px] font-medium text-[var(--text-primary)]">Market data could not be loaded</p>
                     <p className="mt-1 text-xs text-[var(--text-muted)]">Check your connection and try again.</p>
-                    <button type="button" onClick={() => refetch()} className="market-action-button mt-4 rounded-md px-3 py-2 text-xs font-medium">Try again</button>
+                    <button type="button" onClick={() => refetch()} className="market-action-button crypto-hover-flow mt-4 rounded-md px-3 py-2 text-xs font-medium">Try again</button>
                   </td></tr>
                 ) : coins.length ? coins.map((coin) => {
                   const positive = Number(coin.price_change_percentage_24h) >= 0;
@@ -181,8 +181,8 @@ const CoinTable = () => {
             <p className="text-[11px] text-[var(--text-muted)]">Market prices are indicative and may change.</p>
             {!selectedCoinId && <div className="flex items-center gap-2 self-end sm:self-auto">
               <span className="mr-1 text-[11px] tabular-nums text-[var(--text-muted)]">Page {page}</span>
-              <button type="button" onClick={() => handlePageChange(page - 1)} disabled={page === 1} className="market-page-button rounded-md px-3 py-2 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-35">Previous</button>
-              <button type="button" onClick={() => handlePageChange(page + 1)} disabled={coins.length < perPage} className="market-page-button rounded-md px-3 py-2 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-35">Next</button>
+              <button type="button" onClick={() => handlePageChange(page - 1)} disabled={page === 1} className="market-page-button crypto-hover-flow rounded-md px-3 py-2 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-35">Previous</button>
+              <button type="button" onClick={() => handlePageChange(page + 1)} disabled={coins.length < perPage} className="market-page-button crypto-hover-flow rounded-md px-3 py-2 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-35">Next</button>
             </div>}
           </div>
         </div>

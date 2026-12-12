@@ -2425,3 +2425,165 @@ html.lenis.lenis-smooth {
     min-width: 0;
   }
 }
+
+
+/* Directional pulse-flow interaction shared across the trading interface. */
+:root {
+  --crypto-hover-glint: rgba(88, 212, 197, .24);
+  --crypto-hover-row: rgba(88, 212, 197, .085);
+}
+
+:root[data-theme="dark"] {
+  --crypto-hover-glint: rgba(88, 212, 197, .25);
+  --crypto-hover-row: rgba(88, 212, 197, .09);
+}
+
+:root[data-theme="light"] {
+  --crypto-hover-glint: rgba(44, 153, 140, .17);
+  --crypto-hover-row: rgba(44, 153, 140, .075);
+}
+
+.crypto-hover-flow {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.crypto-hover-flow::after {
+  position: absolute;
+  z-index: 0;
+  top: -38%;
+  bottom: -38%;
+  left: 0;
+  width: 36%;
+  border-radius: inherit;
+  background: linear-gradient(
+    102deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 5%, transparent) 22%,
+    var(--crypto-hover-glint) 52%,
+    color-mix(in srgb, var(--accent) 4%, transparent) 78%,
+    transparent 100%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-135%, 0, 0) skewX(-16deg);
+}
+
+.crypto-hover-flow > * {
+  position: relative;
+  z-index: 1;
+}
+
+.custom-select-trigger.crypto-hover-flow,
+.refresh-control.crypto-hover-flow,
+.search-field.crypto-hover-flow,
+.trending-card-content.crypto-hover-flow {
+  --crypto-hover-glint: var(--crypto-hover-glint);
+}
+
+:root[data-theme="dark"] .crypto-hover-flow:hover {
+  border-color: color-mix(in srgb, var(--accent) 54%, var(--control-border));
+}
+
+:root[data-theme="light"] .crypto-hover-flow:hover {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--control-border));
+}
+
+@keyframes crypto-hover-flow {
+  0% {
+    opacity: 0;
+    transform: translate3d(-135%, 0, 0) skewX(-16deg);
+  }
+  14% {
+    opacity: 1;
+  }
+  72% {
+    opacity: .85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(430%, 0, 0) skewX(-16deg);
+  }
+}
+
+@keyframes crypto-table-row-flow {
+  from { background-position: -55% 0; }
+  to { background-position: 155% 0; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .crypto-hover-flow:hover::after {
+    animation: crypto-hover-flow 680ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  .trending-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--border-strong));
+    box-shadow:
+      0 16px 34px rgba(10, 12, 16, .075),
+      0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+
+  .market-table-row,
+  .saved-table-row {
+    background-repeat: no-repeat;
+    background-size: 42% 100%;
+    background-position: -55% 0;
+    transition: background-color 180ms ease;
+  }
+
+  .market-table-row:hover,
+  .saved-table-row:hover {
+    background-color: var(--surface-hover);
+    background-image: linear-gradient(
+      95deg,
+      transparent 0%,
+      var(--crypto-hover-row) 48%,
+      transparent 100%
+    );
+    animation: crypto-table-row-flow 720ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  .custom-select-trigger.crypto-hover-flow:hover,
+  .refresh-control.crypto-hover-flow:hover,
+  .market-bookmark.crypto-hover-flow:hover,
+  .trending-bookmark.crypto-hover-flow:hover,
+  .market-page-button.crypto-hover-flow:hover:not(:disabled),
+  .market-action-button.crypto-hover-flow:hover,
+  .trending-retry.crypto-hover-flow:hover,
+  .saved-remove-button.crypto-hover-flow:hover {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  .trending-card:hover .trending-card-content.crypto-hover-flow::after {
+    animation: crypto-hover-flow 760ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+}
+
+:root[data-theme="light"] .saved-remove-button.crypto-hover-flow:hover {
+  --crypto-hover-glint: color-mix(in srgb, var(--negative) 16%, transparent);
+}
+
+:root[data-theme="dark"] .saved-remove-button.crypto-hover-flow:hover {
+  --crypto-hover-glint: color-mix(in srgb, var(--negative) 23%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crypto-hover-flow,
+  .market-table-row,
+  .saved-table-row {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .crypto-hover-flow::after {
+    display: none !important;
+    animation: none !important;
+  }
+}

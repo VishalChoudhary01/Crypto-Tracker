@@ -92,7 +92,7 @@ export default function SearchBar({ onCoinSelect }) {
         Search market
       </label>
       <div
-        className={`search-field relative flex min-h-11 items-center rounded-md border transition-colors ${isFocused ? "search-field-focused" : ""}`}
+        className={`search-field crypto-hover-flow relative flex min-h-11 items-center rounded-md border transition-colors ${isFocused ? "search-field-focused" : ""}`}
         onMouseEnter={searchIconTriggerProps.onMouseEnter}
         onMouseLeave={searchIconTriggerProps.onMouseLeave}
       >

@@ -164,7 +164,7 @@ function SavedAssetRow({ coin, onRemove }) {
         <button
           type="button"
           onClick={() => onRemove(coin)}
-          className="saved-remove-button inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition-colors"
+          className="saved-remove-button crypto-hover-flow inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition-colors"
           aria-label={`Remove ${coin.name} from saved coins`}
           title={`Remove ${coin.name}`}
         >
@@ -208,7 +208,7 @@ function SavedAssetCard({ coin, onRemove }) {
         <button
           type="button"
           onClick={() => onRemove(coin)}
-          className="saved-remove-button inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition-colors"
+          className="saved-remove-button crypto-hover-flow inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition-colors"
           aria-label={`Remove ${coin.name} from saved coins`}
           title={`Remove ${coin.name}`}
         >

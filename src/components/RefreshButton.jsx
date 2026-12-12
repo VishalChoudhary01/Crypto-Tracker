@@ -35,7 +35,7 @@ export default function RefreshButton({
       aria-busy={isLoading}
       aria-label={iconOnly ? (isLoading ? "Refreshing market data" : label) : undefined}
       title={iconOnly ? label : undefined}
-      className={`refresh-control inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md border px-3.5 text-[12px] font-medium transition-colors disabled:cursor-wait disabled:opacity-60 ${className}`}
+      className={`refresh-control crypto-hover-flow inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md border px-3.5 text-[12px] font-medium transition-colors disabled:cursor-wait disabled:opacity-60 ${className}`}
     >
       <span className={`refresh-control-icon inline-flex ${isLoading ? "is-loading" : ""}`}>
         <RefreshCwIcon ref={ref} size={15} />

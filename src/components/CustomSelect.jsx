@@ -98,7 +98,7 @@ export default function CustomSelect({
       <button
         type="button"
         id={`${id}-trigger`}
-        className={`custom-select-trigger group flex min-h-11 w-full min-w-0 items-center justify-between gap-3 rounded-md border px-3 text-left text-[13px] transition-colors ${triggerClassName}`}
+        className={`custom-select-trigger crypto-hover-flow group flex min-h-11 w-full min-w-0 items-center justify-between gap-3 rounded-md border px-3 text-left text-[13px] transition-colors ${triggerClassName}`}
         aria-label={label ? undefined : "Select an option"}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -145,7 +145,7 @@ export default function CustomSelect({
                   type="button"
                   role="option"
                   aria-selected={isSelected}
-                  className={`custom-select-option flex min-h-10 w-full items-center justify-between gap-3 px-3.5 text-left text-[13px] transition-colors ${index > 0 ? "border-t border-[var(--border-subtle)]" : ""} ${isSelected ? "is-selected font-medium" : "font-normal"} ${isActive ? "is-active" : ""}`}
+                  className={`custom-select-option crypto-hover-flow flex min-h-10 w-full items-center justify-between gap-3 px-3.5 text-left text-[13px] transition-colors ${index > 0 ? "border-t border-[var(--border-subtle)]" : ""} ${isSelected ? "is-selected font-medium" : "font-normal"} ${isActive ? "is-active" : ""}`}
                   onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => chooseOption(option)}
                 >

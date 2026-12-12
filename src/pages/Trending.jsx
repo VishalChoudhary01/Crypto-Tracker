@@ -82,7 +82,7 @@ const BookmarkAction = ({ coin, saved, onToggle }) => {
       onMouseLeave={triggerProps.onMouseLeave}
       aria-label={saved ? `Remove ${coin.name} from saved coins` : `Save ${coin.name}`}
       aria-pressed={saved}
-      className={`trending-bookmark inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md transition-colors ${saved ? "is-saved" : ""}`}
+      className={`trending-bookmark crypto-hover-flow inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md transition-colors ${saved ? "is-saved" : ""}`}
     >
       {saved ? (
         <BookmarkCheckIcon ref={ref} size={17} />
@@ -187,7 +187,7 @@ const TrendingCoins = () => {
         <div className="trending-empty rounded-lg border px-5 py-12 text-center">
           <p className="text-[13px] font-medium text-[var(--text-primary)]">Trending data is unavailable</p>
           <p className="mt-1 text-[12px] text-[var(--text-secondary)]">Please try refreshing the market data.</p>
-          <button type="button" onClick={() => refetch()} className="trending-retry mt-4 rounded-md border px-3.5 py-2 text-[12px] font-medium">
+          <button type="button" onClick={() => refetch()} className="trending-retry crypto-hover-flow mt-4 rounded-md border px-3.5 py-2 text-[12px] font-medium">
             Try again
           </button>
         </div>
@@ -215,7 +215,7 @@ const TrendingCoins = () => {
                 transition={{ duration: 0.22, delay: Math.min(index * 0.025, 0.2) }}
                 className="trending-card group relative isolate min-w-0 overflow-hidden rounded-lg border p-4 sm:p-[18px]"
               >
-                <div className="trending-card-content">
+                <div className="trending-card-content crypto-hover-flow">
                   <div className="trending-card-header mb-6 flex min-w-0 items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                       <div className="trending-asset-icon shrink-0">
