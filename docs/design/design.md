@@ -1538,8 +1538,8 @@ This correction preserves the existing Redux filter state, CoinGecko integration
 
 ## Shared feedback and utility states — December 2026
 
-- Replaced the legacy green/red notification tile with a compact, theme-aware watchlist toast. Added and removed states use semantic feedback styling, accessible live announcements, restrained entry/exit motion and a timed progress indicator.
-- Replaced the neon full-viewport loader with a compact inline loading status and a centered page-loading variant. Top Coins uses the inline status while fetching; Trending uses the centered state before its first data result, avoiding a full-screen loader during background updates.
+- Replaced the legacy notification tile with a compact, theme-aware watchlist toast. Adding uses the positive green token; removing uses the negative red token. Borders, icons, titles and timed progress indicators follow the same semantic colors in both dark and light themes, with accessible live announcements and restrained entry/exit motion.
+- Replaced the neon full-viewport loader with a compact inline loading status and a centered page-loading variant. Both variants use two nested rings rotating in opposite directions, tinted with theme-aware accent and positive tokens. Top Coins uses the inline status while fetching; Trending uses the centered state before its first data result, avoiding a full-screen loader during background updates.
 - Search autocomplete now presents consistent loading, unavailable and no-results states using shared theme tokens, concise labels and accessible status announcements.
 - Top Coins toast dismissal timers clean up when the selected feedback changes or the component unmounts. Trending and Saved Coins retain their existing cleanup behavior.
 - Shared feedback styling respects dark/light themes, reduced motion, safe-area insets and the existing control/card radius system. No API or Redux data behavior was changed.

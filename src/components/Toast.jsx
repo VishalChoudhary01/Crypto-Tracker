@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Bookmark, Check, X } from "lucide-react";
+import { BookmarkX, Check, X } from "lucide-react";
 
 export default function Toast({ showFeedback, isSaved }) {
   const reduceMotion = useReducedMotion();
@@ -21,7 +21,7 @@ export default function Toast({ showFeedback, isSaved }) {
         >
           <div className={`market-toast ${saved ? "is-success" : "is-removed"}`}>
             <span className="market-toast-icon" aria-hidden="true">
-              {saved ? <Check size={16} strokeWidth={2.2} /> : <Bookmark size={15} strokeWidth={1.8} />}
+              {saved ? <Check size={16} strokeWidth={2.2} /> : <BookmarkX size={15} strokeWidth={1.8} />}
             </span>
             <span className="market-toast-copy">
               <span className="market-toast-title">
@@ -36,7 +36,7 @@ export default function Toast({ showFeedback, isSaved }) {
             </span>
             {!reduceMotion && (
               <motion.span
-                className="market-toast-progress"
+                className={`market-toast-progress ${saved ? "is-success" : "is-removed"}`}
                 initial={{ scaleX: 1 }}
                 animate={{ scaleX: 0 }}
                 transition={{ duration: 1.1, ease: "linear" }}
