@@ -28,7 +28,7 @@
   --scrollbar-thumb: rgba(167,166,170,.34);
   --scrollbar-thumb-hover: rgba(88,212,197,.76);
   --scrollbar-track: rgba(35,34,37,.22);
-  --loader-screen: #171719;
+  --loader-screen: rgba(23,23,25,.62);
   --loader-halo: rgba(88,212,197,.075);
   --loader-orbit-track: rgba(242,242,242,.12);
   --loader-orbit-inner-track: rgba(242,242,242,.075);
@@ -72,7 +72,7 @@
   --scrollbar-thumb: rgba(98,102,110,.34);
   --scrollbar-thumb-hover: rgba(11,117,109,.72);
   --scrollbar-track: rgba(237,241,243,.72);
-  --loader-screen: #F6F7F8;
+  --loader-screen: rgba(246,247,248,.62);
   --loader-halo: rgba(11,117,109,.065);
   --loader-orbit-track: rgba(35,34,37,.13);
   --loader-orbit-inner-track: rgba(35,34,37,.075);
@@ -1471,6 +1471,8 @@ html.lenis.lenis-smooth {
   place-items: center;
   padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
   background: var(--loader-screen);
+  -webkit-backdrop-filter: blur(18px) saturate(132%);
+  backdrop-filter: blur(18px) saturate(132%);
 }
 .market-loader-visual {
   position: relative;
@@ -3403,5 +3405,14 @@ html.lenis.lenis-smooth {
 
   .market-loader-core {
     will-change: auto;
+  }
+}
+
+
+@media (prefers-reduced-transparency: reduce) {
+  .market-page-loader {
+    background: var(--canvas);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
